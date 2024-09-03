@@ -18,8 +18,10 @@ public class BookmarkScoring {
         messages.forEach((Message m) -> {
             MessageData d = messagesData.get(m);
             String[] w = m.getContent().toLowerCase().split("[^\\p{Alpha}]+");
+           // String[] x = m.getDatePublish().toLowerCase().split("[^\\p{Alpha}]+");
             Set<String> words = new HashSet<>();
             words.addAll(Arrays.asList(w)); // For some reason, Set.of refuses duplicates
+           // words.addAll(Arrays.asList(x)); // For some reason, Set.of refuses duplicates
             d.setWords(words);
             if (d.isBookmarked()) {
                 bookmarkedWords.addAll(words);

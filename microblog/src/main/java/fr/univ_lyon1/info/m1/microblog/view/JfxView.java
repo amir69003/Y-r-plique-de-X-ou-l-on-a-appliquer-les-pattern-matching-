@@ -87,6 +87,7 @@ public class JfxView {
         for (Node u : users.getChildren()) {
             ScrollPane scroll = (ScrollPane) u;
             VBox userBox = (VBox) scroll.getContent();
+            
             VBox userMsg = (VBox) userBox.getChildren().get(1);
 
             VBox msgBox = createMessageWidget(m, new MessageData());
@@ -104,6 +105,7 @@ public class JfxView {
 
             String content = null;
             Button bookBtn = null;
+
             for (Node n : userMsg.getChildren()) {
                 if (n instanceof Button) {
                     bookBtn = (Button) n;
@@ -206,10 +208,12 @@ public class JfxView {
         });
         msgBox.getChildren().add(bookButton);
 
-
+        //ICI ON AJOUTE POUR QUE CA S'AFFICHE
         final Label label = new Label(m.getContent());
         msgBox.getChildren().add(label);
 
+        final Label date=new Label(m.getDatePublish());
+        msgBox.getChildren().add(date);
 
         final Label score = new Label("Score: " + d.getScore());
         score.setTextFill(Color.LIGHTGRAY);
