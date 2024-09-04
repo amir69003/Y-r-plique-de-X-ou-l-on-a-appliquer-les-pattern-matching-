@@ -74,7 +74,8 @@ public class MessageData {
     public int compare(final MessageData rightData) {
         int scoreLeft = getScore();
         int scoreRight = rightData.getScore();
-        if (scoreLeft < scoreRight) {
+
+        if ( scoreLeft < scoreRight ) {
             return -1;
         } else if (scoreLeft == scoreRight) {
             return 0;

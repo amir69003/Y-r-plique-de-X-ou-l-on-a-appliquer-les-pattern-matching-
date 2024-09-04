@@ -27,7 +27,7 @@ public class Message {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         this.datePublish = simpleDateFormat.format(new Date());
 
-        System.out.println(datePublish);
+        //System.out.println(datePublish);
     }
 
 }
