@@ -75,6 +75,13 @@ public class MessageData {
         int scoreLeft = getScore();
         int scoreRight = rightData.getScore();
 
+        if (isBookmarked() && !rightData.isBookmarked()) {
+            return 1 ;
+        }
+        if (!isBookmarked() && rightData.isBookmarked()) {
+            return -1 ;
+        }
+
         if ( scoreLeft < scoreRight ) {
             return -1;
         } else if (scoreLeft == scoreRight) {
