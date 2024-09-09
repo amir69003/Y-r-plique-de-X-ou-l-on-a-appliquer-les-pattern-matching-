@@ -1,8 +1,5 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
-
-import java.text.SimpleDateFormat;
-
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map.Entry;
@@ -12,7 +9,6 @@ import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -38,7 +34,7 @@ public class JfxView {
      */
         // TODO: style error in the following line. Check that checkstyle finds it, and then fix it.
         public JfxView(final Y y, final Stage stage,
-                       final int width, final int height){
+                       final int width, final int height) {
         stage.setTitle("Y Microblogging");
 
         this.model = y;
@@ -212,7 +208,7 @@ public class JfxView {
         final Label label = new Label(m.getContent());
         msgBox.getChildren().add(label);
 
-        final Label date=new Label(m.getDatePublish());
+        final Label date = new Label(m.getDatePublish());
         msgBox.getChildren().add(date);
 
         final Label score = new Label("Score: " + d.getScore());
