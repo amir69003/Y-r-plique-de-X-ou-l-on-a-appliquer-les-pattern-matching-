@@ -29,5 +29,4 @@ public class Message {
 
         //System.out.println(datePublish);
     }
-
 }
