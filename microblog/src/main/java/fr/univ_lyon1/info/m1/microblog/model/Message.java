@@ -1,14 +1,14 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
-import java.util.Date;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 
 /**
  * Message and its own data.
  */
 public class Message {
-    private String content;
-    private String datePublish;
+    private final String content;
+    private final String datePublish;
 
     public String getContent() {
         return content;

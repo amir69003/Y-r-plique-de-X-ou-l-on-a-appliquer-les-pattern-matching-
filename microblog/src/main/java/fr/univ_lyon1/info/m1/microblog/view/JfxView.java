@@ -1,10 +1,9 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map.Entry;
 
-import fr.univ_lyon1.info.m1.microblog.model.BookmarkScoring;
+import fr.univ_lyon1.info.m1.microblog.controller.Controller;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
@@ -26,19 +25,22 @@ import javafx.stage.Stage;
  * Main class of the View (GUI) of the application.
  */
 public class JfxView {
-    private Y model;
-    private HBox users;
+    private final Y model;
+    private final HBox users;
+    private final Controller controller;
 
     /**
      * Main view of the application.
      */
         // TODO: style error in the following line. Check that checkstyle finds it, and then fix it.
-        public JfxView(final Y y, final Stage stage,
-                       final int width, final int height) {
+    public JfxView(final Y y, final Stage stage, final int width, final int height) {
         stage.setTitle("Y Microblogging");
 
         this.model = y;
-        y.setView(this);
+        //this.model.addListener(this);
+
+        this.controller = new Controller(y);
+        
         final VBox root = new VBox(10);
 
         // final Pane search = createSearchWidget();
@@ -58,7 +60,7 @@ public class JfxView {
     /**
      * Create the pane containing all user's, from the users' registry contained in the model.
      */
-    public void createUsersPanes() {
+    private void createUsersPanes() {
         users.getChildren().clear();
         for (User u : model.getUsers()) {
             ScrollPane p = new ScrollPane();
@@ -76,82 +78,15 @@ public class JfxView {
         }
     }
 
-    /**
-     * Add message m to all users.
-     */
-    public void addMessage(final Message m) {
-        for (Node u : users.getChildren()) {
-            ScrollPane scroll = (ScrollPane) u;
-            VBox userBox = (VBox) scroll.getContent();
-            
-            VBox userMsg = (VBox) userBox.getChildren().get(1);
+    // @Override
+    // public void propertyChange(final PropertyChangeEvent e) {
+    //     update();
+    // }
 
-            VBox msgBox = createMessageWidget(m, new MessageData());
-            userMsg.getChildren().add(msgBox);
+    public void update() {
+        for (User u : model.getUsers()) {
+            setMessageList(model.getMessages(u), u);
         }
-        sortMessages();
-    }
-
-    void bookmarkMessage(final Message m, final User user) {
-        for (Node u : users.getChildren()) {
-            ScrollPane scroll = (ScrollPane) u;
-            VBox userBox = (VBox) scroll.getContent();
-            Label userID = (Label) userBox.getChildren().get(0);
-            VBox userMsg = (VBox) userBox.getChildren().get(1);
-
-            String content = null;
-            Button bookBtn = null;
-
-            for (Node n : userMsg.getChildren()) {
-                if (n instanceof Button) {
-                    bookBtn = (Button) n;
-                } else if (n instanceof Label) {
-                    content = ((Label) n).getText();
-                }
-            }
-            if (content.equals(m.getContent()) && userID.getText().equals(user.getId())) {
-                bookBtn.setText("⭐");
-            }
-        }
-        sortMessages();
-    }
-    /**
-     * Get a clean list of messages and the associated metadata from the GUI.
-     *
-     * TODO: never, ever do that. This is the opposite of what a good programmer
-     * would do: information is stored directly in the GUI. This method must be
-     * deleted before the final version (using a proper MVC).
-     */
-    LinkedHashMap<Message, MessageData> getMessageList(final User user) {
-        LinkedHashMap<Message, MessageData> l = new LinkedHashMap<>();
-        for (Node u : users.getChildren()) {
-            ScrollPane scroll = (ScrollPane) u;
-            VBox userBox = (VBox) scroll.getContent();
-            Label userID = (Label) userBox.getChildren().get(0);
-            if (userID.getText().equals(user.getId())) {
-                VBox userMsg = (VBox) userBox.getChildren().get(1);
-
-                for (Node mNode : userMsg.getChildren()) {
-                    Pane mPane = (Pane) mNode;
-                    Message m = null;
-                    MessageData d = new MessageData();
-                    for (Node n : mPane.getChildren()) {
-                        if (n instanceof Button) {
-                            Button bookBtn = (Button) n;
-                            if (bookBtn.getText().equals("⭐")) {
-                                d.setBookmarked(true);
-                            }
-                        } else if (n instanceof Label && m == null) {
-                            m = new Message(((Label) n).getText());
-                        }
-                    }
-                    assert m != null;
-                    l.put(m, d);
-                }
-                break;
-            }
-        }
-        return l;
     }
 
     void setMessageList(final LinkedHashMap<Message, MessageData> messagesData, final User user) {
@@ -166,7 +101,7 @@ public class JfxView {
                 for (Entry<Message, MessageData> e : messagesData.entrySet()) {
                     Message m = e.getKey();
                     MessageData d = e.getValue();
-                    userMsg.getChildren().add(createMessageWidget(m, d));
+                    userMsg.getChildren().add(createMessageWidget(m, d, user));
                 }
                 break;
             }
@@ -181,9 +116,7 @@ public class JfxView {
             + "-fx-margin: 5px; ";
 
 
-    private VBox createMessageWidget(
-            final Message m,
-            final MessageData d) {
+    private VBox createMessageWidget(final Message m, final MessageData d, final User u) {
         VBox msgBox = new VBox();
 
         String bookmarkText;
@@ -197,10 +130,11 @@ public class JfxView {
         bookButton.setOnAction(e -> {
             if (bookButton.getText().equals("Click to bookmark")) {
                 bookButton.setText("⭐");
+                this.controller.setBookmarked(m, u, true);
             } else {
                 bookButton.setText("Click to bookmark");
+                this.controller.setBookmarked(m, u, false);
             }
-            sortMessages();
         });
         msgBox.getChildren().add(bookButton);
 
@@ -239,24 +173,6 @@ public class JfxView {
     }
 
     private void publish(final TextArea t, final User u) {
-        addMessage(new Message(t.getText()));
-    }
-
-    private void sortMessages() {
-        for (User u : model.getUsers()) {
-            LinkedHashMap<Message, MessageData> messageList = getMessageList(u);
-            new BookmarkScoring().computeScores(messageList);
-            LinkedHashMap<Message, MessageData> sortedMessageList = new LinkedHashMap<>();
-            messageList.entrySet()
-                    .stream()
-                    .sorted(Collections.reverseOrder((Entry<Message, MessageData> left,
-                            Entry<Message, MessageData> right) -> {
-                        return left.getValue().compare(right.getValue());
-                    }))
-                    .forEach((Entry<Message, MessageData> e) -> {
-                        sortedMessageList.put(e.getKey(), e.getValue());
-                    });
-            setMessageList(sortedMessageList, u);
-        }
+        this.controller.addMessage(new Message(t.getText()));
     }
 }

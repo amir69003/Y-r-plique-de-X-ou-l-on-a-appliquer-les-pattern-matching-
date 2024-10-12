@@ -1,36 +1,42 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
-
-import fr.univ_lyon1.info.m1.microblog.view.JfxView;
+import java.util.Map;
+import java.util.Map.Entry;
 
 /**
  * Toplevel class for the Y microbloging application's model.
  */
 public class Y {
-    private List<User> users = new ArrayList<>();
-    private JfxView view;
-    public void setView(final JfxView view) {
-        this.view = view;
-    }
+    private final List<User> users = new ArrayList<>();
+    private final Map<Message, Map<String, MessageData>> messages = new HashMap<>();
+    //private final PropertyChangeSupport support = new PropertyChangeSupport(this);
+
+    /*public void addListener(final PropertyChangeListener listener) {
+        this.support.addPropertyChangeListener(listener);
+    }*/
 
     /** Create a user and add it to the user's registry. */
     public User createUser(final String id) {
         User u = new User(id);
         users.add(u);
+        //this.support.firePropertyChange("update", null, null);
         return u;
     }
 
     /**
      * Create an example set of users and messages, for testing.
      */
-    public void createExampleMessages(final JfxView v) {
-        User foo = createUser("foo");
-        User bar = createUser("bar");
-        setView(v);
-        view.createUsersPanes();
+    public void createExampleMessages() {
+        createUser("foo");
+        createUser("bar");
         Message m1 = new Message("Hello, world!");
         add(m1);
         Message m2 = new Message("What is this message?");
@@ -45,9 +51,42 @@ public class Y {
         return users;
     }
 
+    public void setBookmarked(final Message m, final User u, final boolean bookmarked) {
+        messages.get(m).get(u.getId()).setBookmarked(bookmarked);
+        //this.support.firePropertyChange("update", null, null);
+    }
 
     /** Post a message. */
     public void add(final Message message) {
-        view.addMessage(message);
+        Map<String, MessageData> msgd = new HashMap<>();
+        users.forEach(user -> {
+            msgd.put(user.getId(), new MessageData());
+        });
+        messages.put(message, msgd);
+        //this.support.firePropertyChange("update", null, null);
+    }
+
+    
+    public LinkedHashMap<Message, MessageData> getMessages(final User user) {
+        Map<Message, MessageData> messageData = new HashMap<>();
+
+        messages.forEach((msg, msgd) -> {
+            messageData.put(msg, msgd.get(user.getId()));
+        });
+
+        new BookmarkScoring().computeScores(messageData);
+
+        LinkedHashMap<Message, MessageData> sortedMessageList = new LinkedHashMap<>();
+        messageData.entrySet()
+            .stream()
+            .sorted(Collections.reverseOrder((Entry<Message, MessageData> left,
+                    Entry<Message, MessageData> right) -> {
+                return left.getValue().compare(right.getValue());
+            }))
+            .forEach((Entry<Message, MessageData> e) -> {
+                sortedMessageList.put(e.getKey(), e.getValue());
+            });
+
+        return sortedMessageList;
     }
 }

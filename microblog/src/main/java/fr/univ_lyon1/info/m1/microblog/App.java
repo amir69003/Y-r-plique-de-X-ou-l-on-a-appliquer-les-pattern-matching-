@@ -1,6 +1,5 @@
 package fr.univ_lyon1.info.m1.microblog;
 
-import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 import fr.univ_lyon1.info.m1.microblog.view.JfxView;
 import javafx.application.Application;
@@ -18,11 +17,11 @@ public class App extends Application {
     public void start(final Stage stage) throws Exception {
         final Y y = new Y();
         JfxView v = new JfxView(y, stage, 600, 600);
-        v.addMessage(new Message("Hello"));
-        y.createExampleMessages(v);
 
         // Second view (uncomment to activate)
-        // new JfxView(y, new Stage(), 400, 400);
+        //JfxView v2 = new JfxView(y, new Stage(), 400, 400);
+
+        //y.createExampleMessages();
     }
 
     /**
