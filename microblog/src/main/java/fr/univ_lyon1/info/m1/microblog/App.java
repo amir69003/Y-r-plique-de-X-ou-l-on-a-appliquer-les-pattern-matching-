@@ -16,12 +16,13 @@ public class App extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
         final Y y = new Y();
+        y.createExampleMessages();
         JfxView v = new JfxView(y, stage, 600, 600);
 
         // Second view (uncomment to activate)
-        //JfxView v2 = new JfxView(y, new Stage(), 400, 400);
+        JfxView v2 = new JfxView(y, new Stage(), 400, 400);
 
-        //y.createExampleMessages();
+
     }
 
     /**

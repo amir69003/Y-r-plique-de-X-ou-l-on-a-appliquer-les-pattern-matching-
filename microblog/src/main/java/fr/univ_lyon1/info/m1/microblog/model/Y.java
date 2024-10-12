@@ -17,17 +17,18 @@ import java.util.Map.Entry;
 public class Y {
     private final List<User> users = new ArrayList<>();
     private final Map<Message, Map<String, MessageData>> messages = new HashMap<>();
-    //private final PropertyChangeSupport support = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport support = new PropertyChangeSupport(this);
 
-    /*public void addListener(final PropertyChangeListener listener) {
+    public void addListener(final PropertyChangeListener listener) {
         this.support.addPropertyChangeListener(listener);
-    }*/
+        this.support.firePropertyChange("update", null, null);
+    }
 
     /** Create a user and add it to the user's registry. */
     public User createUser(final String id) {
         User u = new User(id);
         users.add(u);
-        //this.support.firePropertyChange("update", null, null);
+        this.support.firePropertyChange("update", null, null);
         return u;
     }
 
@@ -53,7 +54,7 @@ public class Y {
 
     public void setBookmarked(final Message m, final User u, final boolean bookmarked) {
         messages.get(m).get(u.getId()).setBookmarked(bookmarked);
-        //this.support.firePropertyChange("update", null, null);
+        this.support.firePropertyChange("update", null, null);
     }
 
     /** Post a message. */
@@ -63,7 +64,7 @@ public class Y {
             msgd.put(user.getId(), new MessageData());
         });
         messages.put(message, msgd);
-        //this.support.firePropertyChange("update", null, null);
+        this.support.firePropertyChange("update", null, null);
     }
 
     

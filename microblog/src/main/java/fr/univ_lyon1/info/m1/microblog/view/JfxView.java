@@ -1,7 +1,11 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeListenerProxy;
 import java.util.LinkedHashMap;
 import java.util.Map.Entry;
+import java.util.PropertyResourceBundle;
 
 import fr.univ_lyon1.info.m1.microblog.controller.Controller;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
@@ -24,7 +28,7 @@ import javafx.stage.Stage;
 /**
  * Main class of the View (GUI) of the application.
  */
-public class JfxView {
+public class JfxView implements PropertyChangeListener {
     private final Y model;
     private final HBox users;
     private final Controller controller;
@@ -37,7 +41,7 @@ public class JfxView {
         stage.setTitle("Y Microblogging");
 
         this.model = y;
-        //this.model.addListener(this);
+
 
         this.controller = new Controller(y);
         
@@ -50,7 +54,7 @@ public class JfxView {
         root.getChildren().add(users);
 
         createUsersPanes();
-
+        this.model.addListener(this);
         // Everything's ready: add it to the scene and display it
         final Scene scene = new Scene(root, width, height);
         stage.setScene(scene);
@@ -63,6 +67,7 @@ public class JfxView {
     private void createUsersPanes() {
         users.getChildren().clear();
         for (User u : model.getUsers()) {
+            System.out.println("je crée un utilisateur");
             ScrollPane p = new ScrollPane();
             VBox userBox = new VBox();
             p.setMinWidth(300);
@@ -78,13 +83,14 @@ public class JfxView {
         }
     }
 
-    // @Override
-    // public void propertyChange(final PropertyChangeEvent e) {
-    //     update();
-    // }
+    @Override
+    public void propertyChange(final PropertyChangeEvent e) {
+       update();
+    }
 
     public void update() {
         for (User u : model.getUsers()) {
+            System.out.println("Je met a jour les utilisateurs");
             setMessageList(model.getMessages(u), u);
         }
     }
