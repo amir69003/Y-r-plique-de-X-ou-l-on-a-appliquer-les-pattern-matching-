@@ -19,6 +19,12 @@ public class Y {
     private final Map<Message, Map<String, MessageData>> messages = new HashMap<>();
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
 
+    /**
+     * Adds a property change listener that will be notified of changes to the object's properties.
+     *
+     * @param listener the PropertyChangeListener to be added.
+     *                 This listener will receive notifications when properties change.
+     */
     public void addListener(final PropertyChangeListener listener) {
         this.support.addPropertyChangeListener(listener);
         this.support.firePropertyChange("update", null, null);
@@ -77,10 +83,11 @@ public class Y {
     }
 
     /**
-     * Get a sorted list of messages and associated data for a given user.
+     * Gets a sorted list of messages and associated data for a given user.
      *
      * @param user the user for whom messages are requested.
-     * @return a LinkedHashMap containing the sorted messages and their associated data for the user.
+     * @return a LinkedHashMap containing the sorted messages
+     *         and their associated data for the user.
      */
     public LinkedHashMap<Message, MessageData> getMessages(final User user) {
         Map<Message, MessageData> messageData = new HashMap<>();
