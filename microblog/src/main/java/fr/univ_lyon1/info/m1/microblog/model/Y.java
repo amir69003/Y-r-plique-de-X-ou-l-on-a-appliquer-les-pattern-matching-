@@ -24,7 +24,10 @@ public class Y {
         this.support.firePropertyChange("update", null, null);
     }
 
-    /** Create a user and add it to the user's registry. */
+    /**
+     * Create a user and add it to the user's registry.
+     * @param id the id of the user
+     */
     public User createUser(final String id) {
         User u = new User(id);
         users.add(u);
@@ -52,6 +55,12 @@ public class Y {
         return users;
     }
 
+    /**
+     * Sets the bookmarked status of a specific message for a given user.
+     * @param m the message to be bookmarked
+     * @param u the user who wants to bookmark the message
+     * @param bookmarked the desired bookmarked status (true to bookmark, false to unbookmark)
+     */
     public void setBookmarked(final Message m, final User u, final boolean bookmarked) {
         messages.get(m).get(u.getId()).setBookmarked(bookmarked);
         this.support.firePropertyChange("update", null, null);
@@ -67,7 +76,12 @@ public class Y {
         this.support.firePropertyChange("update", null, null);
     }
 
-    
+    /**
+     * Get a sorted list of messages and associated data for a given user.
+     *
+     * @param user the user for whom messages are requested.
+     * @return a LinkedHashMap containing the sorted messages and their associated data for the user.
+     */
     public LinkedHashMap<Message, MessageData> getMessages(final User user) {
         Map<Message, MessageData> messageData = new HashMap<>();
 
