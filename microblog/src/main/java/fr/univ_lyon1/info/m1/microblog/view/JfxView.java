@@ -74,7 +74,7 @@ public class JfxView implements PropertyChangeListener {
             
             Label userID = new Label(u.getId());
 
-            Pane textBox = createInputWidget(u);
+            Pane textBox = createInputWidget();
             userBox.getChildren().addAll(userID, userMsgBox, textBox);
         }
     }
@@ -156,26 +156,26 @@ public class JfxView implements PropertyChangeListener {
         return msgBox;
     }
 
-    private Pane createInputWidget(final User u) {
+    private Pane createInputWidget() {
         final Pane input = new HBox();
         TextArea t = new TextArea();
         t.setMaxSize(200, 150);
         t.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER && e.isControlDown()) {
-                publish(t, u);
+                publish(t);
                 t.clear();
             }
         });
         Button s = new Button("Publish");
         s.setOnAction(e -> {
-            publish(t, u);
+            publish(t);
             t.clear();
         });
         input.getChildren().addAll(t, s);
         return input;
     }
 
-    private void publish(final TextArea t, final User u) {
+    private void publish(final TextArea t) {
         this.controller.addMessage(new Message(t.getText()));
     }
 }
