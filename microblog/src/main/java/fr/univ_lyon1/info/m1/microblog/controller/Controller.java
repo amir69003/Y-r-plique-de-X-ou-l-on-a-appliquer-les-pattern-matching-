@@ -4,18 +4,23 @@ import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 
-
+/**
+ * Controller class that manages interactions between the view and the model.
+ */
 public class Controller {
     private final Y model;
 
+    /** Initializes the controller with the model passed as a parameter. */
     public Controller(final Y y) {
         this.model = y;
     }
 
+    /** Add a message to the model. */
     public void addMessage(final Message message) {
         this.model.add(message);
     }
 
+    /** Set the bookmarked metadata of a message according to a user. */
     public void setBookmarked(final Message m, final User u, final boolean bookmarked) {
         this.model.setBookmarked(m, u, bookmarked);
     }

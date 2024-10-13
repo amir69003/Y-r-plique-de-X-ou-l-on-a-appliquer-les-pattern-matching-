@@ -2,10 +2,8 @@ package fr.univ_lyon1.info.m1.microblog.view;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeListenerProxy;
 import java.util.LinkedHashMap;
 import java.util.Map.Entry;
-import java.util.PropertyResourceBundle;
 
 import fr.univ_lyon1.info.m1.microblog.controller.Controller;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
@@ -36,7 +34,6 @@ public class JfxView implements PropertyChangeListener {
     /**
      * Main view of the application.
      */
-        // TODO: style error in the following line. Check that checkstyle finds it, and then fix it.
     public JfxView(final Y y, final Stage stage, final int width, final int height) {
         stage.setTitle("Y Microblogging");
 
@@ -67,7 +64,6 @@ public class JfxView implements PropertyChangeListener {
     private void createUsersPanes() {
         users.getChildren().clear();
         for (User u : model.getUsers()) {
-            System.out.println("je crée un utilisateur");
             ScrollPane p = new ScrollPane();
             VBox userBox = new VBox();
             p.setMinWidth(300);
@@ -88,14 +84,15 @@ public class JfxView implements PropertyChangeListener {
        update();
     }
 
+    /** Updates the message fields for each user. */
     public void update() {
         for (User u : model.getUsers()) {
-            System.out.println("Je met a jour les utilisateurs");
             setMessageList(model.getMessages(u), u);
         }
     }
 
-    void setMessageList(final LinkedHashMap<Message, MessageData> messagesData, final User user) {
+    private void setMessageList(final LinkedHashMap<Message, MessageData> messagesData, 
+                                final User user) {
         for (Node u : users.getChildren()) {
             ScrollPane scroll = (ScrollPane) u;
             VBox userBox = (VBox) scroll.getContent();
