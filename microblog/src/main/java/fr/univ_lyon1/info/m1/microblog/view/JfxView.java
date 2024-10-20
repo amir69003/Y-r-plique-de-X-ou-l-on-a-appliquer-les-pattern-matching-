@@ -39,7 +39,6 @@ public class JfxView implements PropertyChangeListener {
 
         this.model = y;
 
-
         this.controller = new Controller(y);
         
         final VBox root = new VBox(10);
@@ -102,9 +101,12 @@ public class JfxView implements PropertyChangeListener {
 
                 userMsg.getChildren().clear();
                 for (Entry<Message, MessageData> e : messagesData.entrySet()) {
-                    Message m = e.getKey();
-                    MessageData d = e.getValue();
-                    userMsg.getChildren().add(createMessageWidget(m, d, user));
+                    if(e.getValue().getScore()>0){
+                        Message m = e.getKey();
+                        MessageData d = e.getValue();
+                        userMsg.getChildren().add(createMessageWidget(m, d, user));
+                    }
+
                 }
                 break;
             }
