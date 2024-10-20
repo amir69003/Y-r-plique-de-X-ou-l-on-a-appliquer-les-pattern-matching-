@@ -101,7 +101,7 @@ public class JfxView implements PropertyChangeListener {
 
                 userMsg.getChildren().clear();
                 for (Entry<Message, MessageData> e : messagesData.entrySet()) {
-                    if(e.getValue().getScore()>0){
+                    if (e.getValue().getScore() > 0) {
                         Message m = e.getKey();
                         MessageData d = e.getValue();
                         userMsg.getChildren().add(createMessageWidget(m, d, user));

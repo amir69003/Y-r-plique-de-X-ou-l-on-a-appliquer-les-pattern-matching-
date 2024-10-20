@@ -2,8 +2,16 @@ package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
-import java.util.*;
 import java.util.Map.Entry;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.Collections;
 
 /**
  * Toplevel class for the Y microbloging application's model.
@@ -44,16 +52,16 @@ public class Y {
         Calendar calendare = Calendar.getInstance();
         calendare.add(Calendar.DAY_OF_MONTH, -8);
         Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DAY_OF_MONTH,-3);
+        calendar.add(Calendar.DAY_OF_MONTH, -3);
         Date dateMinus7days = calendare.getTime();
         Date dateMinus3days = calendar.getTime();
 
         // Récupérer la nouvelle date
         createUser("foo");
         createUser("bar");
-        Message m1 = new Message("Hello, world!",dateMinus7days);
+        Message m1 = new Message("Hello, world!", dateMinus7days);
         add(m1);
-        Message m2 = new Message("What is this message?",dateMinus3days);
+        Message m2 = new Message("What is this message?", dateMinus3days);
         add(m2);
         add(new Message("Good bye, world!"));
         add(new Message("Hello, you!"));

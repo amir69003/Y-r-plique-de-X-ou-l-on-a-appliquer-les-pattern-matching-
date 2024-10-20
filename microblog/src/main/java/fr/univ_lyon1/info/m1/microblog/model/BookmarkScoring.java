@@ -1,7 +1,9 @@
 package fr.univ_lyon1.info.m1.microblog.model;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.*;
+
+import java.util.Map;
+import java.util.HashSet;
+import java.util.Arrays;
+import java.util.Set;
 
 /**
  * Scoring of messages based on bookmarks.
@@ -29,20 +31,12 @@ public class BookmarkScoring {
         messages.forEach((Message m) -> {
             MessageData d = messagesData.get(m);
             int score = 0;
-            ScoreStrategy bookmarkStrategy = new BookmarkedWordStrategy(bookmarkedWords,d);
+            ScoreStrategy bookmarkStrategy = new BookmarkedWordStrategy(bookmarkedWords, d);
             score += bookmarkStrategy.calculateScore(m);
             ScoreStrategy recentPost = new RecentPostStrategy();
             score += recentPost.calculateScore(m);
-            ScoreStrategy malusPost =new ModerationPostStrategy();
-            score += malusPost.calculateScore(m);
             d.setScore(score);
         });
-
-
-
-
-
-
     }
 
 }

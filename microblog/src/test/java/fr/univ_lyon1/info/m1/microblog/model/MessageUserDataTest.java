@@ -46,9 +46,9 @@ public class MessageUserDataTest {
         new BookmarkScoring().computeScores(msgs);
 
         // Then
-        assertThat(msgs.get(m1).getScore(), is(2));
-        assertThat(msgs.get(m2).getScore(), is(1));
-        assertThat(msgs.get(m3).getScore(), is(0));
+        assertThat(msgs.get(m1).getScore(), is(4));
+        assertThat(msgs.get(m2).getScore(), is(3));
+        assertThat(msgs.get(m3).getScore(), is(2));
 
         List<Message> sorted = msgs.entrySet()
                 .stream()
