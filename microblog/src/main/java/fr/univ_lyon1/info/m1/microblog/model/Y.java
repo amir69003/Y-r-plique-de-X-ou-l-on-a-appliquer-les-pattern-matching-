@@ -118,7 +118,9 @@ public class Y {
                 return left.getValue().compare(right.getValue());
             }))
             .forEach((Entry<Message, MessageData> e) -> {
-                sortedMessageList.put(e.getKey(), e.getValue());
+                if (e.getValue().getScore() > 0) {
+                    sortedMessageList.put(e.getKey(), e.getValue());
+                }
             });
 
         return sortedMessageList;
