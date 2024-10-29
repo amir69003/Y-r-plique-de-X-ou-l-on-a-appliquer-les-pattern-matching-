@@ -2,23 +2,23 @@ package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
-import java.util.Map.Entry;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Collection;
-import java.util.LinkedHashMap;
-import java.util.Collections;
+import java.util.Map.Entry;
 
 /**
  * Toplevel class for the Y microbloging application's model.
  */
 public class Y {
     private final List<User> users = new ArrayList<>();
-    private final Map<Message, Map<String, MessageData>> messages = new HashMap<>();
+    private final Map<Message, Map<User, MessageData>> messages = new HashMap<>();
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
 
     /**
@@ -87,15 +87,15 @@ public class Y {
      * @param bookmarked the desired bookmarked status (true to bookmark, false to unbookmark)
      */
     public void setBookmarked(final Message m, final User u, final boolean bookmarked) {
-        messages.get(m).get(u.getId()).setBookmarked(bookmarked);
+        messages.get(m).get(u).setBookmarked(bookmarked);
         this.support.firePropertyChange("update", null, null);
     }
 
     /** Post a message. */
     public void add(final Message message) {
-        Map<String, MessageData> msgd = new HashMap<>();
+        Map<User, MessageData> msgd = new HashMap<>();
         users.forEach(user -> {
-            msgd.put(user.getId(), new MessageData());
+            msgd.put(user, new MessageData());
         });
         messages.put(message, msgd);
         this.support.firePropertyChange("update", null, null);
@@ -113,7 +113,7 @@ public class Y {
         Map<Message, MessageData> messageData = new HashMap<>();
 
         messages.forEach((msg, msgd) -> {
-            messageData.put(msg, msgd.get(user.getId()));
+            messageData.put(msg, msgd.get(user));
         });
 
         if (user.getStrategy() == null) {
