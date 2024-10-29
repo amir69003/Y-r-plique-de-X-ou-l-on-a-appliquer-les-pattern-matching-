@@ -19,7 +19,16 @@ import java.util.Map.Entry;
 public class Y {
     private final List<User> users = new ArrayList<>();
     private final Map<Message, Map<User, MessageData>> messages = new HashMap<>();
+    
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
+    private final List<ScoreStrategy> strategys = new ArrayList<>();
+
+    /** Constructor that initializes existing strategies. */
+    public Y() {
+        strategys.add(new RevelantPostStrategy());
+        strategys.add(new RevelantRecentPostStrategy());
+        strategys.add(new ChronologicalPostStrategy());
+    }
 
     /**
      * Adds a property change listener that will be notified of changes to the object's properties.
@@ -35,8 +44,14 @@ public class Y {
     /**
      * Set scoring method for specified user with the index.
      */
-    public void setScoringStrategy(final ScoreStrategy scoreStrategy, final int index) {
-        users.get(index).setStrategy(scoreStrategy);
+    public void setScoringStrategy(final ScoreStrategy scoreStrategy, final User user) {
+        //users.get(index).setStrategy(scoreStrategy);
+        user.setStrategy(scoreStrategy);
+    }
+
+    /** Get all existing strategies. */
+    public List<ScoreStrategy> getStrategys() {
+        return strategys;
     }
 
     /**

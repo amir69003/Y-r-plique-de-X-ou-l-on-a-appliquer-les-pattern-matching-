@@ -1,10 +1,10 @@
 package fr.univ_lyon1.info.m1.microblog.controller;
 
-import fr.univ_lyon1.info.m1.microblog.model.Y;
-import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.RevelantRecentPostStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.User;
+import fr.univ_lyon1.info.m1.microblog.model.Y;
 
 /**
  * Controller class that manages interactions between the view and the model.
@@ -28,11 +28,11 @@ public class Controller {
     }
 
     /** Set the strategy to calculate the score. */
-    public void setStrategySelected(final ScoreStrategy s, final int index) {
+    public void setStrategySelected(final ScoreStrategy s, final User user) {
         if (s != null) {
-            model.setScoringStrategy(s, index);
+            model.setScoringStrategy(s, user);
         } else {
-            model.setScoringStrategy(new RevelantRecentPostStrategy(), index);
+            model.setScoringStrategy(new RevelantRecentPostStrategy(), user);
         }
     }
 }

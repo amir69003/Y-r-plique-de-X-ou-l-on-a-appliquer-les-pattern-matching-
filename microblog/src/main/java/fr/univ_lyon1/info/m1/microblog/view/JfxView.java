@@ -6,19 +6,16 @@ import java.util.LinkedHashMap;
 import java.util.Map.Entry;
 
 import fr.univ_lyon1.info.m1.microblog.controller.Controller;
-import fr.univ_lyon1.info.m1.microblog.model.Y;
-import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
-import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
-import fr.univ_lyon1.info.m1.microblog.model.RevelantRecentPostStrategy;
-import fr.univ_lyon1.info.m1.microblog.model.ChronologicalPostStrategy;
-import fr.univ_lyon1.info.m1.microblog.model.RevelantPostStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.User;
+import fr.univ_lyon1.info.m1.microblog.model.Y;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyCode;
@@ -67,9 +64,8 @@ public class JfxView implements PropertyChangeListener {
      */
     private void createUsersPanes() {
         users.getChildren().clear();
-        int i = 0;
+
         for (User u : model.getUsers()) {
-            final int index = i;
             ScrollPane p = new ScrollPane();
             VBox userBox = new VBox();
             p.setMinWidth(300);
@@ -80,13 +76,10 @@ public class JfxView implements PropertyChangeListener {
             VBox userMsgBox = new VBox();
             ComboBox<ScoreStrategy> strategyBox = new ComboBox<>();
 
-            strategyBox.getItems().addAll(
-                    new ChronologicalPostStrategy(),
-                    new RevelantRecentPostStrategy(),
-                    new RevelantPostStrategy());
+            strategyBox.getItems().addAll(model.getStrategys());
 
             strategyBox.setOnAction(e -> {
-                controller.setStrategySelected(strategyBox.getValue(), index);
+                controller.setStrategySelected(strategyBox.getValue(), u);
                 update();
              });
             
@@ -96,7 +89,6 @@ public class JfxView implements PropertyChangeListener {
             Pane textBox = createInputWidget();
 
             userBox.getChildren().addAll(userID, strategyBox, userMsgBox, textBox);
-            i++;
         }
     }
 
