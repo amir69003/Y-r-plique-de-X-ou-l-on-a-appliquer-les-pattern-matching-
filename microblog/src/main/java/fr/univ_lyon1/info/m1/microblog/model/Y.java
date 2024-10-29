@@ -32,9 +32,12 @@ public class Y {
         this.support.addPropertyChangeListener(listener);
         this.support.firePropertyChange("update", null, null);
     }
-    
-    public void setScoringStrategy(final ScoreStrategy scoreStrategy) {
-        this.scoreStrategy = scoreStrategy;
+
+    /**
+     * Set scoring method for specified user with the index.
+     */
+    public void setScoringStrategy(final ScoreStrategy scoreStrategy, final int index) {
+        users.get(index).setStrategy(scoreStrategy);
     }
 
     /**
@@ -114,10 +117,11 @@ public class Y {
             messageData.put(msg, msgd.get(user.getId()));
         });
 
-        if (scoreStrategy == null) {
-            new BookmarkScoring().computeScores(messageData, new RevelantPostStrategy());
+        if (user.getStrategy() == null) {
+            user.setStrategy(new RevelantRecentPostStrategy());
+            new BookmarkScoring().computeScores(messageData, user.getStrategy());
          } else {
-            new BookmarkScoring().computeScores(messageData, scoreStrategy);
+            new BookmarkScoring().computeScores(messageData, user.getStrategy());
          }
 
 
@@ -126,7 +130,10 @@ public class Y {
             .stream()
             .sorted(Collections.reverseOrder((Entry<Message, MessageData> left,
                     Entry<Message, MessageData> right) -> {
-                return left.getValue().compare(right.getValue(), scoreStrategy);
+                return user.getStrategy().compare(left.getKey(),
+                                             left.getValue(),
+                                             right.getKey(),
+                                             right.getValue());
             }))
             .forEach((Entry<Message, MessageData> e) -> {
                 if (e.getValue().getScore() > 0) {

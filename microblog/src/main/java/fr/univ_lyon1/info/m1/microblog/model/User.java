@@ -5,6 +5,7 @@ package fr.univ_lyon1.info.m1.microblog.model;
  */
 public class User {
     private String id;
+    private ScoreStrategy strategy;
 
     @Override
     public int hashCode() {
@@ -39,6 +40,14 @@ public class User {
      */
     public User(final String id) {
         this.id = id;
+    }
+
+    public ScoreStrategy getStrategy() {
+        return strategy;
+    }
+
+    public void setStrategy(final ScoreStrategy strategy) {
+        this.strategy = strategy;
     }
 
     public String getId() {

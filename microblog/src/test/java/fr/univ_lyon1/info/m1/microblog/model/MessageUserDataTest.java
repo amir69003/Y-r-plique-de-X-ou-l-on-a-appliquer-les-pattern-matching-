@@ -41,7 +41,7 @@ public class MessageUserDataTest {
         Message m3 = new Message("What is this message ?");
         add(msgs, m3);
         msgs.get(m1).setBookmarked(true);
-        RevelantPostStrategy s = new RevelantPostStrategy();
+        RevelantRecentPostStrategy s = new RevelantRecentPostStrategy();
         // When
         new BookmarkScoring().computeScores(msgs, s);
 

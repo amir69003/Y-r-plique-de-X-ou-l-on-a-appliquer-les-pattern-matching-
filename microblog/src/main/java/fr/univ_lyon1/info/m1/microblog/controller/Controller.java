@@ -28,11 +28,11 @@ public class Controller {
     }
 
     /** Set the strategy to calculate the score. */
-    public void setStrategySelected(final ScoreStrategy s) {
+    public void setStrategySelected(final ScoreStrategy s, final int index) {
         if (s != null) {
-            model.setScoringStrategy(s);
+            model.setScoringStrategy(s, index);
         } else {
-            model.setScoringStrategy(new RevelantPostStrategy());
+            model.setScoringStrategy(new RevelantPostStrategy(), index);
         }
     }
 }

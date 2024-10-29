@@ -10,9 +10,10 @@ import fr.univ_lyon1.info.m1.microblog.model.Y;
 import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.MessageData;
+import fr.univ_lyon1.info.m1.microblog.model.RevelantRecentPostStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.ChronologicalPostStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.RevelantPostStrategy;
-import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
@@ -66,7 +67,9 @@ public class JfxView implements PropertyChangeListener {
      */
     private void createUsersPanes() {
         users.getChildren().clear();
+        int i = 0;
         for (User u : model.getUsers()) {
+            final int index = i;
             ScrollPane p = new ScrollPane();
             VBox userBox = new VBox();
             p.setMinWidth(300);
@@ -79,10 +82,11 @@ public class JfxView implements PropertyChangeListener {
 
             strategyBox.getItems().addAll(
                     new ChronologicalPostStrategy(),
+                    new RevelantRecentPostStrategy(),
                     new RevelantPostStrategy());
 
             strategyBox.setOnAction(e -> {
-                controller.setStrategySelected(strategyBox.getValue());
+                controller.setStrategySelected(strategyBox.getValue(), index);
                 update();
              });
             
@@ -92,6 +96,7 @@ public class JfxView implements PropertyChangeListener {
             Pane textBox = createInputWidget();
 
             userBox.getChildren().addAll(userID, strategyBox, userMsgBox, textBox);
+            i++;
         }
     }
 
