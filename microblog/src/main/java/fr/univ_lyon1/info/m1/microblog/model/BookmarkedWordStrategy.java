@@ -8,9 +8,6 @@ import java.util.Set;
  * the occurrences of words that are bookmarked by the user.
  */
 public class BookmarkedWordStrategy  implements  ScoreStrategy {
-    private Set<String> bookmarkedWords;
-    private MessageData messageData;
-
     /**
      * Calculates the score for a given message based on the presence of
      * bookmarked words in the message data.
@@ -39,6 +36,7 @@ public class BookmarkedWordStrategy  implements  ScoreStrategy {
      * @param rightData the right message data
      * @param rightMessage the right message
      * */
+    @Override
     public int compare(final Message leftMessage,
                        final MessageData leftData,
                        final Message rightMessage,
