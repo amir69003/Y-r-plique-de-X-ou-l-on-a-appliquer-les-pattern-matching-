@@ -2,6 +2,7 @@ package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Implements a scoring strategy for messages based on moderation criteria.
@@ -19,7 +20,9 @@ import java.util.List;
  */
 public class ModerationPostStrategy implements ScoreStrategy {
     @Override
-    public int calculateScore(final Message m) {
+    public int calculateScore(final Message m,
+                              final Set<String> bookmarkedWords,
+                              final MessageData messageData) {
         List<String> forbiddenWords = Arrays.asList("spam", "fake", "fck");
         int malus = 0;
         for (String w: forbiddenWords) {

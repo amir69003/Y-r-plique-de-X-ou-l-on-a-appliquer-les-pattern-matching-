@@ -10,8 +10,10 @@ import java.util.Set;
  */
 public class BookmarkScoring {
 
+
     /** Compute the score for all messages in messagesData. */
-    public void computeScores(final Map<Message, MessageData> messagesData) {
+    public void computeScores(final Map<Message, MessageData> messagesData,
+                              final ScoreStrategy s) {
         Set<Message> messages = messagesData.keySet();
         Set<String> bookmarkedWords = new HashSet<>();
 
@@ -31,10 +33,8 @@ public class BookmarkScoring {
         messages.forEach((Message m) -> {
             MessageData d = messagesData.get(m);
             int score = 0;
-            ScoreStrategy bookmarkStrategy = new BookmarkedWordStrategy(bookmarkedWords, d);
-            score += bookmarkStrategy.calculateScore(m);
-            ScoreStrategy recentPost = new RecentPostStrategy();
-            score += recentPost.calculateScore(m);
+            System.out.println("Score: " + d.getScore());
+            score += s.calculateScore(m, bookmarkedWords, d);
             d.setScore(score);
         });
     }

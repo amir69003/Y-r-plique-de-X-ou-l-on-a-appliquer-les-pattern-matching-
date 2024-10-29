@@ -71,15 +71,17 @@ public class MessageData {
     /**
      * Compare two Messages metadata. Suitable for sorting.
      */
-    public int compare(final MessageData rightData) {
+    public int compare(final MessageData rightData, final ScoreStrategy s) {
         int scoreLeft = getScore();
         int scoreRight = rightData.getScore();
 
-        if (isBookmarked() && !rightData.isBookmarked()) {
-            return 1;
-        }
-        if (!isBookmarked() && rightData.isBookmarked()) {
-            return -1;
+        if (!(s instanceof ChronologicalPostStrategy)) {
+            if (isBookmarked() && !rightData.isBookmarked()) {
+                return 1;
+            }
+            if (!isBookmarked() && rightData.isBookmarked()) {
+                return -1;
+            }
         }
 
         if (scoreLeft < scoreRight) {

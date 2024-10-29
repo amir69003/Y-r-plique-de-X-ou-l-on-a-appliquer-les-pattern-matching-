@@ -6,14 +6,18 @@ import java.util.LinkedHashMap;
 import java.util.Map.Entry;
 
 import fr.univ_lyon1.info.m1.microblog.controller.Controller;
-import fr.univ_lyon1.info.m1.microblog.model.Message;
-import fr.univ_lyon1.info.m1.microblog.model.MessageData;
-import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
+import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.User;
+import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.ChronologicalPostStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.RevelantPostStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyCode;
@@ -69,12 +73,25 @@ public class JfxView implements PropertyChangeListener {
             p.setContent(userBox);
             users.getChildren().add(p);
 
+
             VBox userMsgBox = new VBox();
+            ComboBox<ScoreStrategy> strategyBox = new ComboBox<>();
+
+            strategyBox.getItems().addAll(
+                    new ChronologicalPostStrategy(),
+                    new RevelantPostStrategy());
+
+            strategyBox.setOnAction(e -> {
+                controller.setStrategySelected(strategyBox.getValue());
+                update();
+             });
+            
             
             Label userID = new Label(u.getId());
 
             Pane textBox = createInputWidget();
-            userBox.getChildren().addAll(userID, userMsgBox, textBox);
+
+            userBox.getChildren().addAll(userID, strategyBox, userMsgBox, textBox);
         }
     }
 
@@ -97,14 +114,12 @@ public class JfxView implements PropertyChangeListener {
             VBox userBox = (VBox) scroll.getContent();
             Label userID = (Label) userBox.getChildren().get(0);
             if (userID.getText().equals(user.getId())) {
-                VBox userMsg = (VBox) userBox.getChildren().get(1);
-
+                VBox userMsg = (VBox) userBox.getChildren().get(2);
                 userMsg.getChildren().clear();
                 for (Entry<Message, MessageData> e : messagesData.entrySet()) {
                         Message m = e.getKey();
                         MessageData d = e.getValue();
                         userMsg.getChildren().add(createMessageWidget(m, d, user));
-
                 }
                 break;
             }

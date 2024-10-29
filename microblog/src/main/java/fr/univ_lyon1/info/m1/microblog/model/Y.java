@@ -20,6 +20,7 @@ public class Y {
     private final List<User> users = new ArrayList<>();
     private final Map<Message, Map<String, MessageData>> messages = new HashMap<>();
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
+    private ScoreStrategy scoreStrategy;
 
     /**
      * Adds a property change listener that will be notified of changes to the object's properties.
@@ -30,6 +31,10 @@ public class Y {
     public void addListener(final PropertyChangeListener listener) {
         this.support.addPropertyChangeListener(listener);
         this.support.firePropertyChange("update", null, null);
+    }
+    
+    public void setScoringStrategy(final ScoreStrategy scoreStrategy) {
+        this.scoreStrategy = scoreStrategy;
     }
 
     /**
@@ -94,6 +99,7 @@ public class Y {
         this.support.firePropertyChange("update", null, null);
     }
 
+
     /**
      * Gets a sorted list of messages and associated data for a given user.
      *
@@ -108,14 +114,19 @@ public class Y {
             messageData.put(msg, msgd.get(user.getId()));
         });
 
-        new BookmarkScoring().computeScores(messageData);
+        if (scoreStrategy == null) {
+            new BookmarkScoring().computeScores(messageData, new RevelantPostStrategy());
+         } else {
+            new BookmarkScoring().computeScores(messageData, scoreStrategy);
+         }
+
 
         LinkedHashMap<Message, MessageData> sortedMessageList = new LinkedHashMap<>();
         messageData.entrySet()
             .stream()
             .sorted(Collections.reverseOrder((Entry<Message, MessageData> left,
                     Entry<Message, MessageData> right) -> {
-                return left.getValue().compare(right.getValue());
+                return left.getValue().compare(right.getValue(), scoreStrategy);
             }))
             .forEach((Entry<Message, MessageData> e) -> {
                 if (e.getValue().getScore() > 0) {

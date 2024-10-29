@@ -12,25 +12,17 @@ public class BookmarkedWordStrategy  implements  ScoreStrategy {
     private MessageData messageData;
 
     /**
-     * Constructs a BookmarkedWordStrategy with the specified set of bookmarked words
-     * and message data.
-     *
-     * @param bookmarkedWords a set of words that the user has bookmarked
-     **/
-    public BookmarkedWordStrategy(final Set<String> bookmarkedWords,
-                                  final MessageData messageData) {
-        this.bookmarkedWords = bookmarkedWords;
-        this.messageData = messageData;
-    }
-
-    /**
      * Calculates the score for a given message based on the presence of
      * bookmarked words in the message data.
      *
      * @param m the message to be scored
+     * @param bookmarkedWords a set of words that the user has bookmarked
+     * @param messageData the message data to be scored
      **/
     @Override
-    public int calculateScore(final Message m) {
+    public int calculateScore(final Message m,
+                              final Set<String> bookmarkedWords,
+                              final MessageData messageData) {
         int score = 0;
         for (String w : messageData.getWords()) {
             if (bookmarkedWords.contains(w)) {

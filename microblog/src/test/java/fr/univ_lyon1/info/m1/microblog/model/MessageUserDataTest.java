@@ -41,9 +41,9 @@ public class MessageUserDataTest {
         Message m3 = new Message("What is this message ?");
         add(msgs, m3);
         msgs.get(m1).setBookmarked(true);
-
+        RevelantPostStrategy s = new RevelantPostStrategy();
         // When
-        new BookmarkScoring().computeScores(msgs);
+        new BookmarkScoring().computeScores(msgs, s);
 
         // Then
         assertThat(msgs.get(m1).getScore(), is(4));
@@ -54,7 +54,7 @@ public class MessageUserDataTest {
                 .stream()
                 .sorted(Collections.reverseOrder((Entry<Message, MessageData> left,
                         Entry<Message, MessageData> right) -> {
-                    return left.getValue().compare(right.getValue());
+                    return left.getValue().compare(right.getValue(), s);
                 }))
                 .map(Entry::getKey)
                 .collect(Collectors.toList());

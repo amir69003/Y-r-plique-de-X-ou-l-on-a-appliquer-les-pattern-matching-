@@ -8,20 +8,7 @@ import java.util.Set;
  * bookmarked words in the message data and the date of the message.
  */
 public class RevelantPostStrategy implements ScoreStrategy {
-    private final Set<String> bookmarkedWords;
-    private final MessageData messageData;
 
-    /**
-     * Constructs a BookmarkedWordStrategy with the specified set of bookmarked words
-     * and message data.
-     *
-     * @param bookmarkedWords a set of words that the user has bookmarked
-     * @param messageData the message data containing the words to be evaluated
-     */
-    public RevelantPostStrategy(final Set<String> bookmarkedWords, final MessageData messageData) {
-        this.bookmarkedWords = bookmarkedWords;
-        this.messageData = messageData;
-    }
 
     /**
      * Calculates the score for a given message based on the presence of
@@ -32,10 +19,18 @@ public class RevelantPostStrategy implements ScoreStrategy {
      *         in the message data
      */
     @Override
-    public int calculateScore(final Message m) {
+    public int calculateScore(final Message m,
+                              final Set<String> bookmarkedWords,
+                              final MessageData messageData) {
         ScoreStrategy recent = new RecentPostStrategy();
-        ScoreStrategy bookmark = new BookmarkedWordStrategy(bookmarkedWords, messageData);
-        int score = recent.calculateScore(m) + bookmark.calculateScore(m);
+        ScoreStrategy bookmark = new BookmarkedWordStrategy();
+        int score = recent.calculateScore(m, bookmarkedWords, messageData)
+                +   bookmark.calculateScore(m, bookmarkedWords, messageData);
         return score;
+    }
+
+    @Override
+    public String toString() {
+        return "Messages pertinents récents";
     }
 }

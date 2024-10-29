@@ -1,6 +1,8 @@
 package fr.univ_lyon1.info.m1.microblog.controller;
 
 import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.RevelantPostStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 
@@ -23,5 +25,14 @@ public class Controller {
     /** Set the bookmarked metadata of a message according to a user. */
     public void setBookmarked(final Message m, final User u, final boolean bookmarked) {
         this.model.setBookmarked(m, u, bookmarked);
+    }
+
+    /** Set the strategy to calculate the score. */
+    public void setStrategySelected(final ScoreStrategy s) {
+        if (s != null) {
+            model.setScoringStrategy(s);
+        } else {
+            model.setScoringStrategy(new RevelantPostStrategy());
+        }
     }
 }

@@ -3,6 +3,8 @@ package fr.univ_lyon1.info.m1.microblog.model;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Set;
+
 /**
  * Implements a scoring strategy for messages based on their recency.
  * This strategy calculates a score for a given message based on how recently
@@ -21,7 +23,9 @@ public class RecentPostStrategy implements ScoreStrategy {
      * 1 if the message was published within the last 7 days.
      **/
     @Override
-    public int calculateScore(final Message m) {
+    public int calculateScore(final Message m,
+                              final Set<String> bookmarkedWords,
+                              final MessageData messageData) {
         Calendar calendar = Calendar.getInstance();
         calendar.add(Calendar.HOUR, -24);
         Date dateMinus24Hours = calendar.getTime();
@@ -45,5 +49,10 @@ public class RecentPostStrategy implements ScoreStrategy {
             System.out.println("Erreur de parsing : " + e.getMessage());
         }
         return 0;
+    }
+
+    @Override
+    public String toString() {
+        return "Messages récents";
     }
 }
