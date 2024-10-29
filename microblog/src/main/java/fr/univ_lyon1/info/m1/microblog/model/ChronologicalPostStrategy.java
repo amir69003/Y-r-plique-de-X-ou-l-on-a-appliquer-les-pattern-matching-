@@ -1,6 +1,8 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.Set;
 
@@ -18,13 +20,14 @@ public class ChronologicalPostStrategy implements ScoreStrategy {
      * @param bookmarkedWords A set of bookmarked words, not used in this strategy.
      * @param messageData     The data associated with the message, not used in this strategy.
      * @return An integer score representing the age of the message,
-     *         where a higher score indicates a more recent message.
-     *         If a parsing error occurs, returns Integer.MIN_VALUE.
+     * where a higher score indicates a more recent message.
+     * If a parsing error occurs, returns Integer.MIN_VALUE.
      */
     @Override
     public int calculateScore(final Message m,
                               final Set<String> bookmarkedWords,
                               final MessageData messageData) {
+        /*
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd MMMMM yyyy HH:mm:ss.SSSZ");
         try {
             Date messageDate = simpleDateFormat.parse(m.getDatePublish());
@@ -38,7 +41,9 @@ public class ChronologicalPostStrategy implements ScoreStrategy {
         } catch (Exception e) {
             System.out.println("Erreur de parsing : " + e.getMessage());
         }
-        return Integer.MIN_VALUE; // En cas d'erreur de parsing, renvoie une très faible valeur
+        */
+
+        return 1; // En cas d'erreur de parsing, renvoie une très faible valeur
     }
 
     /**
@@ -54,11 +59,11 @@ public class ChronologicalPostStrategy implements ScoreStrategy {
     /**
      * Compare two messages based on their score.
      *
-     * @param leftData the left message Data
-     * @param leftMessage the left message
-     * @param rightData the right message data
+     * @param leftData     the left message Data
+     * @param leftMessage  the left message
+     * @param rightData    the right message data
      * @param rightMessage the right message
-     * */
+     */
     public int compare(final Message leftMessage,
                        final MessageData leftData,
                        final Message rightMessage,
@@ -70,7 +75,31 @@ public class ChronologicalPostStrategy implements ScoreStrategy {
         if (scoreLeft < scoreRight) {
             return -1;
         } else if (scoreLeft == scoreRight) {
-            return 0;
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd MMMMM yyyy HH:mm:ss.SSSZ");
+            try {
+                Date leftMessageDate = simpleDateFormat.parse(leftMessage.getDatePublish());
+
+                Date rightMessageDate = simpleDateFormat.parse(rightMessage.getDatePublish());
+
+                LocalDateTime leftDateTime = leftMessageDate.toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDateTime();
+
+                LocalDateTime rightDateTime = rightMessageDate.toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDateTime();
+
+                if (leftDateTime.isAfter(rightDateTime)) {
+                    return 1;
+                } else if (rightDateTime.isAfter(leftDateTime)) {
+                    return -1;
+                } else {
+                    return 0;
+                }
+            } catch (Exception e) {
+                System.out.println("Erreur de parsing : " + e.getMessage());
+                return 0;
+            }
         } else if (scoreLeft > scoreRight) {
             return 1;
         }

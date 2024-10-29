@@ -20,7 +20,6 @@ public class Y {
     private final List<User> users = new ArrayList<>();
     private final Map<Message, Map<String, MessageData>> messages = new HashMap<>();
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
-    private ScoreStrategy scoreStrategy;
 
     /**
      * Adds a property change listener that will be notified of changes to the object's properties.

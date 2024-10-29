@@ -56,6 +56,7 @@ public class BookmarkedWordStrategy  implements  ScoreStrategy {
         if (scoreLeft < scoreRight) {
             return -1;
         } else if (scoreLeft == scoreRight) {
+
             return 0;
         } else if (scoreLeft > scoreRight) {
             return 1;

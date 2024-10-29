@@ -1,6 +1,8 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.Set;
 
@@ -57,21 +59,20 @@ public class RevelantPostStrategy implements ScoreStrategy {
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd MMMMM yyyy HH:mm:ss.SSSZ");
             try {
                 Date leftMessageDate = simpleDateFormat.parse(leftMessage.getDatePublish());
-                long currentTime = System.currentTimeMillis();
-
-                long ageLeftInMs = currentTime - leftMessageDate.getTime();
 
                 Date rightMessageDate = simpleDateFormat.parse(rightMessage.getDatePublish());
 
+                LocalDateTime leftDateTime = leftMessageDate.toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDateTime();
 
-                long ageRightInMs = currentTime - rightMessageDate.getTime();
-                long oneYearInMs = 365 * 24 * 60 * 60 * 1000;
-                int scoreLeftDate = (int) oneYearInMs - (int) ageLeftInMs;
-                int scoreRightDate = (int) oneYearInMs - (int) ageRightInMs;
+                LocalDateTime rightDateTime = rightMessageDate.toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDateTime();
 
-                if (scoreLeftDate > scoreRightDate) {
+                if (leftDateTime.isAfter(rightDateTime)) {
                     return 1;
-                } else if (scoreLeftDate < scoreRightDate) {
+                } else if (rightDateTime.isAfter(leftDateTime)) {
                     return -1;
                 } else {
                     return 0;
