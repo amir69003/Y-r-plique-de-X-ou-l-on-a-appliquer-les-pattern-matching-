@@ -25,8 +25,8 @@ public class Y {
 
     /** Constructor that initializes existing strategies. */
     public Y() {
-        strategys.add(new RevelantPostStrategy());
         strategys.add(new RevelantRecentPostStrategy());
+        strategys.add(new RevelantPostStrategy());
         strategys.add(new ChronologicalPostStrategy());
     }
 
@@ -132,7 +132,7 @@ public class Y {
         });
 
         if (user.getStrategy() == null) {
-            user.setStrategy(new RevelantRecentPostStrategy());
+            user.setStrategy(strategys.getFirst());
             new BookmarkScoring().computeScores(messageData, user.getStrategy());
          } else {
             new BookmarkScoring().computeScores(messageData, user.getStrategy());
