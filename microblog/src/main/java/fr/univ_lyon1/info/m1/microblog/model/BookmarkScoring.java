@@ -33,7 +33,7 @@ public class BookmarkScoring {
         messages.forEach((Message m) -> {
             MessageData d = messagesData.get(m);
             int score = 0;
-            System.out.println("Score: " + d.getScore());
+            //System.out.println("Score: " + d.getScore());
             score += s.calculateScore(m, bookmarkedWords, d);
             d.setScore(score);
         });

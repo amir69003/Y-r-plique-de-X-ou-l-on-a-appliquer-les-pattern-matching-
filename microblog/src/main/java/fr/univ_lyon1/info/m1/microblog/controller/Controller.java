@@ -22,6 +22,11 @@ public class Controller {
         this.model.add(message);
     }
 
+    /** Delete a message to the model. */
+    public void deleteMessage(final Message message) {
+        this.model.delete(message);
+    }
+
     /** Set the bookmarked metadata of a message according to a user. */
     public void setBookmarked(final Message m, final User u, final boolean bookmarked) {
         this.model.setBookmarked(m, u, bookmarked);

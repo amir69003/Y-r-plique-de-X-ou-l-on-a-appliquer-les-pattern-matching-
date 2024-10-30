@@ -115,6 +115,14 @@ public class Y {
         messages.put(message, msgd);
         this.support.firePropertyChange("update", null, null);
     }
+    /**
+     * Delete a message.
+     * @param message the message to be deleted
+     */
+    public void delete(final Message message) {
+        messages.remove(message);
+        this.support.firePropertyChange("update", null, null);
+    }
 
 
     /**

@@ -11,6 +11,7 @@ import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -133,7 +134,7 @@ public class JfxView implements PropertyChangeListener {
 
     private VBox createMessageWidget(final Message m, final MessageData d, final User u) {
         VBox msgBox = new VBox();
-
+        HBox buttonBox = new HBox();
         String bookmarkText;
         boolean bookmarked = d.isBookmarked();
         if (bookmarked) {
@@ -151,7 +152,18 @@ public class JfxView implements PropertyChangeListener {
                 this.controller.setBookmarked(m, u, false);
             }
         });
-        msgBox.getChildren().add(bookButton);
+        buttonBox.getChildren().add(bookButton);
+
+        String deleteButtontext = "x";
+        Button deleteButton = new Button(deleteButtontext);
+        deleteButton.setOnAction(e -> {
+            this.controller.deleteMessage(m);
+        });
+        buttonBox.getChildren().add(deleteButton);
+        buttonBox.setAlignment(Pos.TOP_RIGHT);
+
+        msgBox.getChildren().add(buttonBox);
+
 
         //ICI ON AJOUTE POUR QUE CA S'AFFICHE
         final Label label = new Label(m.getContent());
@@ -190,4 +202,6 @@ public class JfxView implements PropertyChangeListener {
     private void publish(final TextArea t) {
         this.controller.addMessage(new Message(t.getText()));
     }
+
+
 }
