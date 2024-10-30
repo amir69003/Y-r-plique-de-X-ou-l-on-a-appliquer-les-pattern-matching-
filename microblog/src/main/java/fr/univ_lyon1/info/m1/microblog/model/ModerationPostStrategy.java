@@ -2,7 +2,6 @@ package fr.univ_lyon1.info.m1.microblog.model;
 
 
 import java.util.Arrays;
-
 import java.util.List;
 import java.util.Set;
 
@@ -36,9 +35,7 @@ public class ModerationPostStrategy implements ScoreStrategy {
 
     }
 
-    /**
-     * Compare two Messages metadata. Suitable for sorting.
-     * */
+    @Override
     public int compare(final Message leftMessage,
                        final MessageData leftData,
                        final Message rightMessage,

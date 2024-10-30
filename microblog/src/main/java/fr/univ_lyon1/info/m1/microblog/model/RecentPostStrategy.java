@@ -1,5 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -45,19 +46,13 @@ public class RecentPostStrategy implements ScoreStrategy {
                 return 0;
             }
 
-        } catch (Exception e) {
+        } catch (ParseException e) {
             System.out.println("Erreur de parsing : " + e.getMessage());
         }
         return 0;
     }
-    /**
-     * Compare two messages based on their score.
-     *
-     * @param leftData the left message Data
-     * @param leftMessage the left message
-     * @param rightData the right message data
-     * @param rightMessage the right message
-     * */
+    
+    @Override
     public int compare(final Message leftMessage,
                        final MessageData leftData,
                        final Message rightMessage,

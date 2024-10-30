@@ -37,6 +37,7 @@ public class RevelantRecentPostStrategy implements ScoreStrategy {
      * @param rightData the right message data
      * @param rightMessage the right message
      * */
+    @Override
     public int compare(final Message leftMessage,
                        final MessageData leftData,
                        final Message rightMessage,

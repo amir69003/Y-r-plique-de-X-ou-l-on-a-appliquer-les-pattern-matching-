@@ -14,15 +14,7 @@ public class LengthPostStategy implements ScoreStrategy {
         return m.getContent().length();
     }
 
-
-    /**
-     * Compare two messages based on their score.
-     *
-     * @param leftData the left message Data
-     * @param leftMessage the left message
-     * @param rightData the right message data
-     * @param rightMessage the right message
-     * */
+    @Override
     public int compare(final Message leftMessage,
                        final MessageData leftData,
                        final Message rightMessage,
