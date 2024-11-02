@@ -3,10 +3,8 @@ package fr.univ_lyon1.info.m1.microblog.model;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -63,31 +61,6 @@ public class Y {
         users.add(u);
         this.support.firePropertyChange("update", null, null);
         return u;
-    }
-
-    /**
-     * Create an example set of users and messages, for testing.
-     */
-    public void createExampleMessages() {
-
-        // Créer une instance de Calendar et définir la date actuelle
-        Calendar calendare = Calendar.getInstance();
-        calendare.add(Calendar.DAY_OF_MONTH, -8);
-        Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DAY_OF_MONTH, -3);
-        Date dateMinus7days = calendare.getTime();
-        Date dateMinus3days = calendar.getTime();
-
-        // Récupérer la nouvelle date
-        createUser("foo");
-        createUser("bar");
-        Message m1 = new Message("Hello, world!", dateMinus7days);
-        add(m1);
-        Message m2 = new Message("What is this message?", dateMinus3days);
-        add(m2);
-        add(new Message("Good bye, world!"));
-        add(new Message("Hello, you!"));
-        add(new Message("Hello hello, world world world."));
     }
 
     /** Get the users in the registry. */

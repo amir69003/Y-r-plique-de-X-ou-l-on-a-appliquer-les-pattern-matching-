@@ -1,0 +1,13 @@
+{
+    "users": [
+        {"id" : "foo"},
+        {"id" : "bar"}
+    ],
+    "messages" : [
+        {"content" : "Hello, world!", "date" : "-7"},
+        {"content" : "What is this message?", "date" : "-3"},
+        {"content" : "Good bye, world!", "date" : "now"},
+        {"content" : "Hello, you!", "date" : "now"},
+        {"content" : "Hello hello, world world world.", "date" : "now"}
+    ]
+}
