@@ -5,8 +5,17 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class QuerySql {
-    public static void query(String sql) {
+/**
+ * Class to execute a query on the database.
+ */
+public final class QuerySql {
+    private QuerySql() { }
+
+    /**
+     * Function to execute the command in parameter.
+     * @param sql sql query
+     */
+    public static void query(final String sql) {
         Connection connection;
         try {
             Class.forName("org.sqlite.JDBC");
