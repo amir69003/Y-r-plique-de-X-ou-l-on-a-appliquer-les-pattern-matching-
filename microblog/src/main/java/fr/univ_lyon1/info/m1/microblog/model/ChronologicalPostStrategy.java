@@ -12,7 +12,18 @@ import java.util.Set;
  * This strategy calculates the score of a message based on its publication date,
  * favoring more recent messages.
  */
-public class ChronologicalPostStrategy implements ScoreStrategy {
+public final class ChronologicalPostStrategy implements ScoreStrategy {
+    private static ChronologicalPostStrategy instance;
+    
+    private ChronologicalPostStrategy() { }
+
+    /** Function that returns only one instance of the class. */
+    public static ChronologicalPostStrategy getInstance() {
+        if (instance == null) {
+            instance = new ChronologicalPostStrategy();
+        }
+        return instance;
+    }
 
     /**
      * Calculates the score of a message based on its publication date.

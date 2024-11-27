@@ -12,8 +12,18 @@ import java.util.Set;
  * Strategy to calculate the score for a message based on the presence of
  * bookmarked words in the message data and the date of the message.
  */
-public class RevelantPostStrategy implements ScoreStrategy {
+public final class RevelantPostStrategy implements ScoreStrategy {
+    private static RevelantPostStrategy instance;
 
+    private RevelantPostStrategy() { }
+
+    /** Function that returns only one instance of the class. */
+    public static RevelantPostStrategy getInstance() {
+        if (instance == null) {
+            instance = new RevelantPostStrategy();
+        }
+        return instance;
+    }
 
     /**
      * Calculates the score for a given message based on the presence of

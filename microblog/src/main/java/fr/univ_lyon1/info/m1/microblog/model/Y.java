@@ -2,7 +2,6 @@ package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -11,22 +10,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import fr.univ_lyon1.info.m1.microblog.model.database.UserDAO;
+
 /**
  * Toplevel class for the Y microbloging application's model.
  */
 public class Y {
-    private final List<User> users = new ArrayList<>();
     private final Map<Message, Map<User, MessageData>> messages = new HashMap<>();
+
+    private final UserDAO users = new UserDAO();
     
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
-    private final List<ScoreStrategy> strategys = new ArrayList<>();
-
-    /** Constructor that initializes existing strategies. */
-    public Y() {
-        strategys.add(new RevelantRecentPostStrategy());
-        strategys.add(new RevelantPostStrategy());
-        strategys.add(new ChronologicalPostStrategy());
-    }
 
     /**
      * Adds a property change listener that will be notified of changes to the object's properties.
@@ -39,33 +33,29 @@ public class Y {
         this.support.firePropertyChange("update", null, null);
     }
 
-    /**
-     * Set scoring method for specified user with the index.
-     */
-    public void setScoringStrategy(final ScoreStrategy scoreStrategy, final User user) {
-        //users.get(index).setStrategy(scoreStrategy);
-        user.setStrategy(scoreStrategy);
+    
+    /** Set scoring method for specified user. */
+    public void setScoringStrategy(final ScoreStrategy strategy, final User user) {
+        users.setScoringStrategy(strategy.getClass().getSimpleName(), user.getId());
     }
 
     /** Get all existing strategies. */
     public List<ScoreStrategy> getStrategys() {
-        return strategys;
+        return users.getStrategys();
     }
 
     /**
      * Create a user and add it to the user's registry.
      * @param id the id of the user
      */
-    public User createUser(final String id) {
-        User u = new User(id);
-        users.add(u);
+    public void createUser(final String id) {
+        users.createUser(id);
         this.support.firePropertyChange("update", null, null);
-        return u;
     }
 
-    /** Get the users in the registry. */
+    /** Get all the users in the database. */
     public Collection<User> getUsers() {
-        return users;
+        return users.getUsers();
     }
 
     /**
@@ -82,7 +72,7 @@ public class Y {
     /** Post a message. */
     public void add(final Message message) {
         Map<User, MessageData> msgd = new HashMap<>();
-        users.forEach(user -> {
+        getUsers().forEach(user -> {
             msgd.put(user, new MessageData());
         });
         messages.put(message, msgd);
@@ -96,7 +86,6 @@ public class Y {
         messages.remove(message);
         this.support.firePropertyChange("update", null, null);
     }
-
 
     /**
      * Gets a sorted list of messages and associated data for a given user.
@@ -112,13 +101,7 @@ public class Y {
             messageData.put(msg, msgd.get(user));
         });
 
-        if (user.getStrategy() == null) {
-            user.setStrategy(strategys.getFirst());
-            new BookmarkScoring().computeScores(messageData, user.getStrategy());
-         } else {
-            new BookmarkScoring().computeScores(messageData, user.getStrategy());
-         }
-
+        new BookmarkScoring().computeScores(messageData, user.getStrategy());
 
         LinkedHashMap<Message, MessageData> sortedMessageList = new LinkedHashMap<>();
         messageData.entrySet()

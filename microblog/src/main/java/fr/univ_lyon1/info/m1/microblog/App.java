@@ -17,9 +17,9 @@ public class App extends Application {
      */
     @Override
     public void start(final Stage stage) throws Exception {
+        InitDB i = new InitDB();
         final Y y = new Y();
         ExampleMessages e = new ExampleMessages(y);
-        InitDB i = new InitDB();
         JfxView v = new JfxView(y, stage, 600, 600);
 
         // Second view (uncomment to activate)

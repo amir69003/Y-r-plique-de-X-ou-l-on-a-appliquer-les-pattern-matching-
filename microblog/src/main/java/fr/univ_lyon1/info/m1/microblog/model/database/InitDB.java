@@ -6,23 +6,15 @@ package fr.univ_lyon1.info.m1.microblog.model.database;
 public class InitDB {
     /** Base builder. */
     public InitDB() {
-        createStrategyTable();
         createUserTable();
         createMessageTable();
         createMessageDataTable();
     }
 
-    private void createStrategyTable() {
-        String sql = "CREATE TABLE IF NOT EXISTS Strategys (" 
-            + "strategy TEXT PRIMARY KEY)";
-        QuerySql.query(sql);
-    }
-
     private void createUserTable() {
         String sql = "CREATE TABLE IF NOT EXISTS Users (" 
-            + "id TEXT PRIMARY KEY," 
-            + "strategy_id TEXT," 
-            + "FOREIGN KEY (strategy_id) REFERENCES Strategys(strategy) ON DELETE SET NULL)";
+            + "id TEXT PRIMARY KEY ,"
+            + "strategy TEXT)";
         QuerySql.query(sql);
     }
 
