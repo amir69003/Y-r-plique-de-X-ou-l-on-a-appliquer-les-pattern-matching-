@@ -2,6 +2,7 @@ package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -10,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import fr.univ_lyon1.info.m1.microblog.model.database.UserDAO;
+import fr.univ_lyon1.info.m1.microblog.model.database.UserDao;
 
 /**
  * Toplevel class for the Y microbloging application's model.
@@ -18,7 +19,7 @@ import fr.univ_lyon1.info.m1.microblog.model.database.UserDAO;
 public class Y {
     private final Map<Message, Map<User, MessageData>> messages = new HashMap<>();
 
-    private final UserDAO users = new UserDAO();
+    private final UserDao users = new UserDao();
     
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
 
@@ -36,12 +37,17 @@ public class Y {
     
     /** Set scoring method for specified user. */
     public void setScoringStrategy(final ScoreStrategy strategy, final User user) {
-        users.setScoringStrategy(strategy.getClass().getSimpleName(), user.getId());
+        user.setStrategy(strategy);
+        users.update(user.getId(), user);
     }
 
     /** Get all existing strategies. */
     public List<ScoreStrategy> getStrategys() {
-        return users.getStrategys();
+        List<ScoreStrategy> strategys = new ArrayList<>();
+        strategys.add(new ScoreStrategyFromString().createStrategy("ChronologicalPostStrategy"));
+        strategys.add(new ScoreStrategyFromString().createStrategy("RevelantPostStrategy"));
+        strategys.add(new ScoreStrategyFromString().createStrategy("RevelantRecentPostStrategy"));
+        return strategys;
     }
 
     /**
@@ -49,13 +55,15 @@ public class Y {
      * @param id the id of the user
      */
     public void createUser(final String id) {
-        users.createUser(id);
+        User user = new User(id);
+        user.setStrategy(RevelantPostStrategy.getInstance());
+        users.add(user);
         this.support.firePropertyChange("update", null, null);
     }
 
     /** Get all the users in the database. */
     public Collection<User> getUsers() {
-        return users.getUsers();
+        return users.findAll();
     }
 
     /**
@@ -78,6 +86,7 @@ public class Y {
         messages.put(message, msgd);
         this.support.firePropertyChange("update", null, null);
     }
+
     /**
      * Delete a message.
      * @param message the message to be deleted
