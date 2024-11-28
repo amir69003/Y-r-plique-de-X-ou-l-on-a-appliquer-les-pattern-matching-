@@ -35,9 +35,9 @@ public class RecentPostStrategy implements ScoreStrategy {
         calendare.add(Calendar.DAY_OF_MONTH, -7);
         Date dateMinus7days = calendare.getTime();
 
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd MMMMM yyyy HH:mm:ss.SSSZ");
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy • HH:mm:ss:SSS");
         try {
-            Date messageDate = simpleDateFormat.parse(m.getDatePublish());
+            Date messageDate = sdf.parse(m.getDatePublish());
             if (messageDate.after(dateMinus24Hours)) {
                 return 2;
             } else if (messageDate.after(dateMinus7days)) {

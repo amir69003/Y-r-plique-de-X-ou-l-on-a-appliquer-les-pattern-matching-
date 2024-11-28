@@ -9,6 +9,7 @@ import java.util.Date;
 public class Message {
     private final String content;
     private final String datePublish;
+    private int id;
 
     public String getContent() {
         return content;
@@ -17,26 +18,33 @@ public class Message {
         return datePublish;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(final int idMessage) {
+        this.id = idMessage;
+    }
+
     /**
      * Build a Message object from it's (String) content.
      */
     public Message(final String content) {
         this.content = content;
         //ici on initialise le format de la date puis avec newDate() on recupére la date récente
-        String pattern = "dd MMMMM yyyy HH:mm:ss.SSSZ";
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
-        this.datePublish = simpleDateFormat.format(new Date());
-
-        //System.out.println(datePublish);
+        String pattern = "dd/MM/yyyy • HH:mm:ss:SSS";
+        SimpleDateFormat sdf = new SimpleDateFormat(pattern);
+        this.datePublish = sdf.format(new Date());
     }
+    
     /**
      * Build a Message object from it's (String) content with possibility to personalize the date.
      */
     public Message(final String content, final Date date) {
         this.content = content;
         //ici on initialise le format de la date puis avec newDate() on recupére la date récente
-        String pattern = "dd MMMMM yyyy HH:mm:ss.SSSZ";
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
-        this.datePublish = simpleDateFormat.format(date);
+        String pattern = "dd/MM/yyyy • HH:mm:ss:SSS";
+        SimpleDateFormat sdf = new SimpleDateFormat(pattern);
+        this.datePublish = sdf.format(date);
     }
 }

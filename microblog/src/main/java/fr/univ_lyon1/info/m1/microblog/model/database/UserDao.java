@@ -1,6 +1,5 @@
 package fr.univ_lyon1.info.m1.microblog.model.database;
 
-import java.io.Serializable;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -14,13 +13,13 @@ import fr.univ_lyon1.info.m1.microblog.model.User;
  * Data Access Object (DAO) for the User class.
  * from a SQLite database.
  */
-public class UserDao implements Dao<User> {
+public class UserDao implements Dao<String, User> {
 
     @Override
-    public void update(final Serializable id, final User user) {
+    public void update(final String id, final User user) {
         String sql = "UPDATE Users SET id = ?, strategy = ? WHERE id = ?";
         String strategy = user.getStrategy().getClass().getSimpleName();
-        QuerySql.query(sql, user.getId(), strategy, (String) id);
+        QuerySql.query(sql, user.getId(), strategy, id);
     }
 
     /**
@@ -59,9 +58,9 @@ public class UserDao implements Dao<User> {
     }
 
     @Override
-    public User findOne(final Serializable id) {
+    public User findOne(final String id) {
         String sql = "SELECT * FROM Users WHERE id = ?";
-        ResultSet res = QuerySql.querySelect(sql, (String) id);
+        ResultSet res = QuerySql.querySelect(sql, id);
 
         try {
             String userId = res.getString("id");
@@ -74,7 +73,7 @@ public class UserDao implements Dao<User> {
             return user;
 
         } catch (SQLException e) {
-            System.out.println("Erreur lors de la recuperation du user :" + (String) id);
+            System.out.println("Erreur lors de la recuperation du user :" + id);
         }
         return null;
     }

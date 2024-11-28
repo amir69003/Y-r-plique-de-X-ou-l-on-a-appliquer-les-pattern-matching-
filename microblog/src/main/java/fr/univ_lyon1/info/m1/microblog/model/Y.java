@@ -34,7 +34,6 @@ public class Y {
         this.support.firePropertyChange("update", null, null);
     }
 
-    
     /** Set scoring method for specified user. */
     public void setScoringStrategy(final ScoreStrategy strategy, final User user) {
         user.setStrategy(strategy);

@@ -60,11 +60,11 @@ public final class RevelantPostStrategy implements ScoreStrategy {
         if (scoreLeft < scoreRight) {
             return -1;
         } else if (scoreLeft == scoreRight) {
-            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd MMMMM yyyy HH:mm:ss.SSSZ");
+            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy • HH:mm:ss:SSS");
             try {
-                Date leftMessageDate = simpleDateFormat.parse(leftMessage.getDatePublish());
+                Date leftMessageDate = sdf.parse(leftMessage.getDatePublish());
 
-                Date rightMessageDate = simpleDateFormat.parse(rightMessage.getDatePublish());
+                Date rightMessageDate = sdf.parse(rightMessage.getDatePublish());
 
                 LocalDateTime leftDateTime = leftMessageDate.toInstant()
                         .atZone(ZoneId.systemDefault())

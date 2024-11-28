@@ -80,7 +80,7 @@ public final class ChronologicalPostStrategy implements ScoreStrategy {
         if (scoreLeft < scoreRight) {
             return -1;
         } else if (scoreLeft == scoreRight) {
-            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd MMMMM yyyy HH:mm:ss.SSSZ");
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd/MM/yyyy • HH:mm:ss:SSS");
             try {
                 Date leftMessageDate = simpleDateFormat.parse(leftMessage.getDatePublish());
 

@@ -22,7 +22,7 @@ public class InitDB {
         String sql = "CREATE TABLE IF NOT EXISTS Message ("
             + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
             + "content TEXT," 
-            + "date DATE)";
+            + "date TEXT)";
         QuerySql.query(sql);
     }
 
