@@ -7,22 +7,27 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import javafx.util.Pair;
+
 /**
  * Class to execute a query on the database.
  */
 public final class QuerySql {
     private static final String URL = "jdbc:sqlite:src/main/resources/database.db";
-
+    
     private QuerySql() { }
 
     /**
      * Function that executes a SQL Select query and returns the result.
      * @param sql The sql query.
      * @param params The parameters required to execute the query.
-     * @return ResultSet the result of the query.
+     * @return A pair of the ResultSet (the result of the query)and the 
+     * connection to be able to close it properly after using the result.
      */
-    public static ResultSet querySelect(final String sql, final String... params) {
-        Connection connection;
+    public static Pair<ResultSet, Connection> querySelect(
+        final String sql, final String... params) {
+        
+        Connection connection = null;
         ResultSet res = null;
         
         try {
@@ -44,7 +49,7 @@ public final class QuerySql {
             System.out.println("Erreur : " + e);
         }
 
-        return res;
+        return new Pair<>(res, connection);
     }
 
     /**
@@ -69,6 +74,8 @@ public final class QuerySql {
                 }
                 stmt.executeUpdate();
             }
+
+            connection.close();
             
         } catch (ClassNotFoundException | SQLException e) {
             System.out.println("Erreur : " + e);

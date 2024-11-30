@@ -67,6 +67,6 @@ public class MessageUserDataTest {
     }
 
     private void add(final Map<Message, MessageData> msgs, final Message m) {
-        msgs.put(m, new MessageData());
+        msgs.put(m, new MessageData(null, m));
     }
 }

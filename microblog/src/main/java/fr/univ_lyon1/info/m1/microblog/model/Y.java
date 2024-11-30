@@ -11,15 +11,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import fr.univ_lyon1.info.m1.microblog.model.database.MessageDao;
+import fr.univ_lyon1.info.m1.microblog.model.database.MessageDataDao;
 import fr.univ_lyon1.info.m1.microblog.model.database.UserDao;
+import javafx.util.Pair;
 
 /**
  * Toplevel class for the Y microbloging application's model.
  */
 public class Y {
-    private final Map<Message, Map<User, MessageData>> messages = new HashMap<>();
+    //private final Map<Message, Map<User, MessageData>> messages = new HashMap<>();
 
     private final UserDao users = new UserDao();
+    private final MessageDao messages = new MessageDao();
+    private final MessageDataDao messageDatas = new MessageDataDao(users, messages);
     
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
 
@@ -38,6 +43,8 @@ public class Y {
     public void setScoringStrategy(final ScoreStrategy strategy, final User user) {
         user.setStrategy(strategy);
         users.update(user.getId(), user);
+
+        this.support.firePropertyChange("update", null, null);
     }
 
     /** Get all existing strategies. */
@@ -72,17 +79,23 @@ public class Y {
      * @param bookmarked the desired bookmarked status (true to bookmark, false to unbookmark)
      */
     public void setBookmarked(final Message m, final User u, final boolean bookmarked) {
-        messages.get(m).get(u).setBookmarked(bookmarked);
+        Pair<User, Message> id = new Pair<>(u, m);
+        MessageData messageData = messageDatas.findOne(id);
+        messageData.setBookmarked(bookmarked);
+        messageDatas.update(id, messageData);
+        
         this.support.firePropertyChange("update", null, null);
     }
 
     /** Post a message. */
     public void add(final Message message) {
-        Map<User, MessageData> msgd = new HashMap<>();
+        messages.add(message);
+
         getUsers().forEach(user -> {
-            msgd.put(user, new MessageData());
+            MessageData messageData = new MessageData(user, message);
+            messageDatas.add(messageData);
         });
-        messages.put(message, msgd);
+
         this.support.firePropertyChange("update", null, null);
     }
 
@@ -91,7 +104,7 @@ public class Y {
      * @param message the message to be deleted
      */
     public void delete(final Message message) {
-        messages.remove(message);
+        messages.delete(message);
         this.support.firePropertyChange("update", null, null);
     }
 
@@ -105,8 +118,8 @@ public class Y {
     public LinkedHashMap<Message, MessageData> getMessages(final User user) {
         Map<Message, MessageData> messageData = new HashMap<>();
 
-        messages.forEach((msg, msgd) -> {
-            messageData.put(msg, msgd.get(user));
+        messages.findAll().forEach(msg -> {
+            messageData.put(msg, messageDatas.findOne(new Pair<>(user, msg)));
         });
 
         new BookmarkScoring().computeScores(messageData, user.getStrategy());

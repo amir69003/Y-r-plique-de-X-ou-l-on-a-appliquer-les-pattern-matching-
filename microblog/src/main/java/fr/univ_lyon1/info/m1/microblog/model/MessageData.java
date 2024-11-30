@@ -3,6 +3,8 @@ package fr.univ_lyon1.info.m1.microblog.model;
 import java.util.HashSet;
 import java.util.Set;
 
+import javafx.util.Pair;
+
 /**
  * Piece of data associated to a message for a particular user.
  */
@@ -13,6 +15,19 @@ public class MessageData {
     private boolean isBookmarked = false;
     private int score = -1;
     private Set<String> words = new HashSet<>();
+    
+    private final Pair<User, Message> id;
+
+    /**
+     * Build a MessageData object from it's User and Message.
+     */
+    public MessageData(final User user, final Message message) {
+        this.id = new Pair<>(user, message);
+    }
+
+    public Pair<User, Message> getId() {
+        return this.id;
+    }
 
     /**
      * Returns the set of words associated with the message.

@@ -1,5 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.model.database;
 
+import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -8,6 +9,7 @@ import java.util.Collection;
 import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategyFromString;
 import fr.univ_lyon1.info.m1.microblog.model.User;
+import javafx.util.Pair;
 
 /**
  * Data Access Object (DAO) for the User class.
@@ -39,7 +41,9 @@ public class UserDao implements Dao<String, User> {
         Collection<User> users = new ArrayList<>();
         String sql = "SELECT * FROM Users";
 
-        ResultSet res = QuerySql.querySelect(sql);
+        Pair<ResultSet, Connection> result = QuerySql.querySelect(sql);
+        ResultSet res = result.getKey();
+        
         try {
             while (res.next()) {
                 String id = res.getString("id");
@@ -50,6 +54,8 @@ public class UserDao implements Dao<String, User> {
                 user.setStrategy(strategy);
                 users.add(user);
             }
+            result.getValue().close();
+
         } catch (SQLException e) {
             System.out.println("Erreur lors de la recuperation des users : " + e);
         }
@@ -60,7 +66,8 @@ public class UserDao implements Dao<String, User> {
     @Override
     public User findOne(final String id) {
         String sql = "SELECT * FROM Users WHERE id = ?";
-        ResultSet res = QuerySql.querySelect(sql, id);
+        Pair<ResultSet, Connection> result = QuerySql.querySelect(sql, id);
+        ResultSet res = result.getKey();
 
         try {
             String userId = res.getString("id");
@@ -70,6 +77,7 @@ public class UserDao implements Dao<String, User> {
             ScoreStrategy strategy = new ScoreStrategyFromString().createStrategy(strategyName);
             user.setStrategy(strategy);
 
+            result.getValue().close();
             return user;
 
         } catch (SQLException e) {

@@ -1,5 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.model.database;
 
+import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.ParseException;
@@ -9,6 +10,7 @@ import java.util.Collection;
 import java.util.Date;
 
 import fr.univ_lyon1.info.m1.microblog.model.Message;
+import javafx.util.Pair;
 
 /**
  * Data Access Object (DAO) for the Message class.
@@ -20,6 +22,18 @@ public class MessageDao implements Dao<Integer, Message> {
     public void add(final Message message) {
         String sql = "INSERT OR IGNORE INTO Message (content, date) VALUES (?, ?)";
         QuerySql.query(sql, message.getContent(), message.getDatePublish());
+
+        sql = "SELECT MAX(id) AS max_id FROM Message";
+        Pair<ResultSet, Connection> result = QuerySql.querySelect(sql);
+        ResultSet res = result.getKey();
+        try {
+            String maxId = res.getString("max_id");
+            message.setId(Integer.parseInt(maxId));
+            result.getValue().close();
+
+        } catch (SQLException e) {
+            System.out.println("Erreur lors de l'ajout du message : " + message.getContent());
+        }
     }
 
     @Override
@@ -38,7 +52,8 @@ public class MessageDao implements Dao<Integer, Message> {
         Collection<Message> messages = new ArrayList<>();
         String sql = "SELECT * FROM Message";
 
-        ResultSet res = QuerySql.querySelect(sql);
+        Pair<ResultSet, Connection> result = QuerySql.querySelect(sql);
+        ResultSet res = result.getKey();
         try {
             while (res.next()) {
                 String idString = res.getString("id");
@@ -47,6 +62,8 @@ public class MessageDao implements Dao<Integer, Message> {
 
                 messages.add(createMessage(idString, content, dateString));
             }
+
+            result.getValue().close();
 
         } catch (SQLException e) {
             System.out.println("Erreur lors de la recuperation des messages : " + e);
@@ -58,17 +75,19 @@ public class MessageDao implements Dao<Integer, Message> {
     @Override
     public Message findOne(final Integer id) {
         String sql = "SELECT * FROM Message WHERE id = ?";
-        ResultSet res = QuerySql.querySelect(sql, String.valueOf(id));
+        Pair<ResultSet, Connection> result = QuerySql.querySelect(sql, String.valueOf(id));
+        ResultSet res = result.getKey();
 
         try {
             String idString = res.getString("id");
             String content = res.getString("content");
             String dateString = res.getString("date");
 
+            result.getValue().close();
             return createMessage(idString, content, dateString);
 
         } catch (SQLException e) {
-            System.out.println("\"Erreur lors de la recuperation du messages : " 
+            System.out.println("Erreur lors de la recuperation du messages : " 
                 + String.valueOf(id));
         }
         return null;

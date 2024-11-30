@@ -29,9 +29,9 @@ public class InitDB {
     private void createMessageDataTable() {
         String sql = "CREATE TABLE IF NOT EXISTS MessageData (" 
             + "user_id TEXT,"  
-            + "message_id INTEGER," 
-            + "bookmarked BOOLEAN," 
-            + "score INTEGER," 
+            + "message_id TEXT," 
+            + "bookmarked TEXT," 
+            + "score TEXT," 
             + "words TEXT," 
             + "PRIMARY KEY (user_id, message_id)," 
             + "FOREIGN KEY (user_id) REFERENCES Users(id) ON DELETE CASCADE," 
