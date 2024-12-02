@@ -19,7 +19,18 @@ import java.util.Set;
  * Each occurrence of a forbidden word results in a penalty of 50 points.
  * </p>
  */
-public class ModerationPostStrategy implements ScoreStrategy {
+public final class ModerationPostStrategy implements ScoreStrategy {
+    private static ModerationPostStrategy instance;
+
+    private ModerationPostStrategy() { }
+
+    /** Function that returns only one instance of the class. */
+    public static ModerationPostStrategy getInstance() {
+        if (instance == null) {
+            instance = new ModerationPostStrategy();
+        }
+        return instance;
+    }
     @Override
     public int calculateScore(final Message m,
                               final Set<String> bookmarkedWords,

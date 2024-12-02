@@ -8,6 +8,18 @@ import java.util.Set;
  * the occurrences of words that are bookmarked by the user.
  */
 public class BookmarkedWordStrategy  implements  ScoreStrategy {
+    private static BookmarkedWordStrategy instance;
+
+    private BookmarkedWordStrategy() { }
+
+    /** Function that returns only one instance of the class. */
+    public static BookmarkedWordStrategy getInstance() {
+        if (instance == null) {
+            instance = new BookmarkedWordStrategy();
+        }
+        return instance;
+    }
+
     /**
      * Calculates the score for a given message based on the presence of
      * bookmarked words in the message data.

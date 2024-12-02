@@ -32,8 +32,12 @@ public final class RevelantRecentPostStrategy implements ScoreStrategy {
     public int calculateScore(final Message m,
                               final Set<String> bookmarkedWords,
                               final MessageData messageData) {
-        ScoreStrategy recent = new RecentPostStrategy();
-        ScoreStrategy bookmark = new BookmarkedWordStrategy();
+        ScoreStrategy recent = new ScoreStrategyFromString().createStrategy(
+                "RecentPostStrategy"
+                        );
+        ScoreStrategy bookmark = new ScoreStrategyFromString().createStrategy(
+                "BookmarkedWordStrategy"
+                        );
         int score = recent.calculateScore(m, bookmarkedWords, messageData)
                 +   bookmark.calculateScore(m, bookmarkedWords, messageData);
         return score;

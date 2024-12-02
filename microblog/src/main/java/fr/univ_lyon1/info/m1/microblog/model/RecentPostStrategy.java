@@ -13,8 +13,18 @@ import java.util.Set;
  * 2+ for 24h and before
  * 1+ for 1 week and before
  **/
-public class RecentPostStrategy implements ScoreStrategy {
+public final class RecentPostStrategy implements ScoreStrategy {
+    private static RecentPostStrategy instance;
 
+    private RecentPostStrategy() { }
+
+    /** Function that returns only one instance of the class. */
+    public static RecentPostStrategy getInstance() {
+        if (instance == null) {
+            instance = new RecentPostStrategy();
+        }
+        return instance;
+    }
     /**
      * Calculates the score for a given message based on the recency of the message.
      *

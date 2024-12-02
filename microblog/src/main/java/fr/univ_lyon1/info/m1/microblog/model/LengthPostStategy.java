@@ -6,7 +6,18 @@ import java.util.Set;
 /**
  * Implements a scoring strategy for messages based on their length.
  */
-public class LengthPostStategy implements ScoreStrategy {
+public final class LengthPostStategy implements ScoreStrategy {
+    private static LengthPostStategy instance;
+
+    private LengthPostStategy() { }
+
+    /** Function that returns only one instance of the class. */
+    public static LengthPostStategy getInstance() {
+        if (instance == null) {
+            instance = new LengthPostStategy();
+        }
+        return instance;
+    }
     @Override
     public int calculateScore(final Message m,
                               final Set<String> bookmarkedWords,
