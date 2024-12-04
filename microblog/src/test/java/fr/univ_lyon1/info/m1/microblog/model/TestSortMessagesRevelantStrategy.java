@@ -16,7 +16,11 @@ import org.junit.jupiter.api.Test;
 
 
 import java.time.ZoneId;
-public class testSortMessagesRevelantStrategy {
+
+/**
+ *  Test message list manipulations with Revelant Strategy.
+ */
+public class TestSortMessagesRevelantStrategy {
          @Test
     void dummyTestMessageContent() {
         // Given

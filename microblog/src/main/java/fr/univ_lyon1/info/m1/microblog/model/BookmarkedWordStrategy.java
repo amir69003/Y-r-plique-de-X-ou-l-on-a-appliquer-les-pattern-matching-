@@ -7,7 +7,7 @@ import java.util.Set;
  * This strategy calculates a score for a given message by counting
  * the occurrences of words that are bookmarked by the user.
  */
-public class BookmarkedWordStrategy  implements  ScoreStrategy {
+public final class BookmarkedWordStrategy  implements  ScoreStrategy {
     private static BookmarkedWordStrategy instance;
 
     private BookmarkedWordStrategy() { }

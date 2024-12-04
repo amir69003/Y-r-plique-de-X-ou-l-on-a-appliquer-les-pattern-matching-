@@ -1,6 +1,10 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
-
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.Set;
 
 /**
@@ -43,7 +47,31 @@ public final class LengthPostStategy implements ScoreStrategy {
         if (scoreLeft < scoreRight) {
             return -1;
         } else if (scoreLeft == scoreRight) {
-            return 0;
+            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy • HH:mm:ss:SSS");
+            try {
+                Date leftMessageDate = sdf.parse(leftMessage.getDatePublish());
+
+                Date rightMessageDate = sdf.parse(rightMessage.getDatePublish());
+
+                LocalDateTime leftDateTime = leftMessageDate.toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDateTime();
+
+                LocalDateTime rightDateTime = rightMessageDate.toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDateTime();
+
+                if (leftDateTime.isAfter(rightDateTime)) {
+                    return 1;
+                } else if (rightDateTime.isAfter(leftDateTime)) {
+                    return -1;
+                } else {
+                    return 0;
+                }
+            } catch (ParseException e) {
+                System.out.println("Erreur de parsing : " + e.getMessage());
+                return 0;
+            }
         } else if (scoreLeft > scoreRight) {
             return 1;
         }

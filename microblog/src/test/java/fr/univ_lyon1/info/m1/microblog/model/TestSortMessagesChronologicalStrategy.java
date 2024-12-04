@@ -1,5 +1,4 @@
 package fr.univ_lyon1.info.m1.microblog.model;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,16 +9,18 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.is;
 import org.junit.jupiter.api.Test;
 
 
 import java.time.ZoneId;
-
-
-public class testSortMessagesModerationStrategy {
+/**
+ *  Test message list manipulations with Chronological Strategy.
+ */
+public class TestSortMessagesChronologicalStrategy {
         @Test
-        void test(){
+        void test() {
                 // Given
                 Map<Message, MessageData> msgs = new HashMap<>();
                 List<Message> sortedMessageList = new ArrayList<>();
@@ -27,20 +28,30 @@ public class testSortMessagesModerationStrategy {
                 LocalDate today = LocalDate.now();
                 LocalDate dateMinus2Days = today.minusDays(2);
                 LocalDate dateMinus2Weeks = today.minusWeeks(2);
+                LocalDate dateMinus3Days = today.minusDays(3);
+                LocalDate dateMinus3Weeks = today.minusWeeks(3);
                 Date dateMinus2DaysAsDate = Date.from(
                 dateMinus2Days
+                .atStartOfDay(ZoneId.systemDefault())
+                .toInstant());
+                Date dateMinus3DaysAsDate = Date.from(
+                dateMinus3Days
                 .atStartOfDay(ZoneId.systemDefault())
                 .toInstant());
                 Date dateMinus2WeeksAsDate = Date.from(
                 dateMinus2Weeks
                 .atStartOfDay(ZoneId.systemDefault())
                 .toInstant());
+                Date dateMinus3WeeksAsDate = Date.from(
+                dateMinus3Weeks
+                .atStartOfDay(ZoneId.systemDefault())
+                .toInstant());
 
                 Message m1 = new Message("spam, fake!");
                 add(msgs, m1);
-                Message m2 = new Message("spam, you!");
+                Message m2 = new Message("spam, you!", dateMinus3WeeksAsDate);
                 add(msgs, m2);
-                Message m3 = new Message("What is this message ?");
+                Message m3 = new Message("What is this message ?", dateMinus3DaysAsDate);
                 add(msgs, m3);
                 Message m4 = new Message("This is message with score 1", dateMinus2DaysAsDate);
                 add(msgs, m4);
@@ -51,7 +62,7 @@ public class testSortMessagesModerationStrategy {
                 msgs.get(m1).setBookmarked(true);
 
                 ScoreStrategy s = new ScoreStrategyFromString().createStrategy(
-                        "ModerationPostStrategy"
+                        "ChronologicalPostStrategy"
                                 );
                 // When
                 new BookmarkScoring().computeScores(msgs, s);
@@ -72,18 +83,16 @@ public class testSortMessagesModerationStrategy {
                 });
 
                 // Then
-                assertThat(msgs.get(m1).getScore(), is(-100));
-                assertThat(msgs.get(m2).getScore(), is(-50));
-                assertThat(msgs.get(m3).getScore(), is(0));
-                assertThat(msgs.get(m4).getScore(), is(0));
-                assertThat(msgs.get(m5).getScore(), is(0));
-
+                assertThat(msgs.get(m1).getScore(), is(1));
+                assertThat(msgs.get(m2).getScore(), is(1));
+                assertThat(msgs.get(m3).getScore(), is(1));
+                assertThat(msgs.get(m4).getScore(), is(1));
+                assertThat(msgs.get(m5).getScore(), is(1));
                 
-                
-                //assertThat(sortedMessageList, contains());
+                assertThat(sortedMessageList, contains(m1, m4, m3, m5, m2));
         }
 
-    private void add(final Map<Message, MessageData> msgs, final Message m) {
-        msgs.put(m, new MessageData(null, m));
-    }
+        private void add(final Map<Message, MessageData> msgs, final Message m) {
+                msgs.put(m, new MessageData(null, m));
+        }   
 }
