@@ -185,12 +185,19 @@ public class JfxView implements PropertyChangeListener {
         TextArea t = new TextArea();
         t.setMaxSize(200, 150);
         t.setOnKeyPressed(e -> {
-            if (e.getCode() == KeyCode.ENTER && e.isControlDown()) {
+            if (e.getCode() == KeyCode.ENTER && e.isControlDown() 
+                && !(t.getText().trim().isEmpty())) {
                 publish(t);
                 t.clear();
             }
         });
         Button s = new Button("Publish");
+
+        s.setDisable(true);
+        t.textProperty().addListener((observable, oldValue, newValue) -> {
+            s.setDisable(newValue.trim().isEmpty());
+        });
+
         s.setOnAction(e -> {
             publish(t);
             t.clear();
