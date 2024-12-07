@@ -1,0 +1,124 @@
+.root {
+    -fx-background-color: #FFFFFF; /* Couleur secondaire */
+    -fx-padding: 10px;
+    
+} 
+
+
+.label {
+    -fx-font-family:"Segoe UI", "Helvetica Neue", "Arial", sans-serif;;
+    -fx-font-size: 16px;
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+.labelOther {
+    -fx-font-size: 12px;
+    -fx-text-fill: #323537;
+    -fx-font-weight: normal;
+}
+.hbox {
+    -fx-background-color: #FFFFFF; /* Couleur secondaire */
+    -fx-border-color: #000000;
+    -fx-spacing: 15px;
+    -fx-padding: 10px;
+}
+
+.scroll-pane {
+    -fx-background: #FFFFFF; /* Couleur secondaire */
+    -fx-border-color: #FFFFFF; /* Couleur accent */
+}
+
+.userBox {
+    -fx-background-color: #FFFFFF;
+}
+
+.userMsgBox {
+    -fx-background-color: #FFFFFF; 
+}
+
+.message-box {
+    -fx-background-color: #323537;
+    -fx-border-color: #FFFFFF; /* Couleur accent */
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 10px;
+    -fx-margin: 5px;
+}
+
+.message-box .label {
+    -fx-font-family:"Segoe UI", "Helvetica Neue", "Arial", sans-serif;;
+    -fx-font-size: 12px;
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 10px;
+    -fx-font-family:"Segoe UI", "Helvetica Neue", "Arial", sans-serif;;
+    -fx-font-size: 12px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+.deleteButton{
+    -fx-background-color: #FF0000; /* Couleur secondaire */
+}
+.publishButton{
+    -fx-background-color: #0063b2;
+}
+.bookButton{
+    -fx-background-color: #FFDE21;
+}
+
+.text-area {
+    -fx-background-color: #FFFFFF; /* Couleur secondaire */
+    -fx-border-color: #000000;
+    -fx-border-radius: 10px;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;  /* Police */
+    -fx-font-size: 14px; 
+    -fx-font-weight: bold;
+}
+
+.combo-box {
+    -fx-background-color: #FFFFFF; 
+    -fx-border-radius: 3px; 
+    -fx-border-color: #0063b2; 
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px; 
+    -fx-text-fill: #323537; 
+    -fx-background-insets: 0, 1; 
+    -fx-font-weight: bold;
+    -fx-border-width: 3px;
+}
+
+.scroll-pane {
+    -fx-background-color: white;
+}
+
+.scroll-bar:horizontal, .scroll-bar:vertical{
+    -fx-background-color:transparent;
+}
+
+.increment-button, .decrement-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar:horizontal .track,
+.scroll-bar:vertical .track{
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 0em;
+}
+
+.scroll-bar:horizontal .thumb,
+.scroll-bar:vertical .thumb {
+    -fx-background-color: black;
+    -fx-background-radius: 5em;
+}
+
+.scroll-pane > .corner {
+    -fx-background-color: white;
+}

@@ -23,7 +23,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 /**
@@ -46,16 +45,21 @@ public class JfxView implements PropertyChangeListener {
         
         final VBox root = new VBox(10);
 
+
         // final Pane search = createSearchWidget();
         // root.getChildren().add(search);
 
         users = new HBox(10);
+        users.getStyleClass().add("userBox");
+
         root.getChildren().add(users);
 
         createUsersPanes();
         this.model.addListener(this);
         // Everything's ready: add it to the scene and display it
         final Scene scene = new Scene(root, width, height);
+        //scene.getStylesheets().add("file:view.css");
+        scene.getStylesheets().add(getClass().getResource("/view.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
     }
@@ -68,15 +72,19 @@ public class JfxView implements PropertyChangeListener {
 
         for (User u : model.getUsers()) {
             ScrollPane p = new ScrollPane();
+            //p.getStyleClass().add("userBox");
+
             VBox userBox = new VBox();
+            userBox.getStyleClass().add("userBox");
             p.setMinWidth(300);
             p.setContent(userBox);
             users.getChildren().add(p);
 
 
             VBox userMsgBox = new VBox();
-            ComboBox<ScoreStrategy> strategyBox = new ComboBox<>();
+            //userMsgBox.getStyleClass().add("userBox");
 
+            ComboBox<ScoreStrategy> strategyBox = new ComboBox<>();
             strategyBox.getItems().addAll(model.getStrategys());
 
             strategyBox.setOnAction(e -> {
@@ -88,6 +96,7 @@ public class JfxView implements PropertyChangeListener {
             Label userID = new Label(u.getId());
 
             Pane textBox = createInputWidget();
+            //textBox.getStyleClass().add("userBox");
 
             userBox.getChildren().addAll(userID, strategyBox, userMsgBox, textBox);
         }
@@ -124,8 +133,8 @@ public class JfxView implements PropertyChangeListener {
         }
     }
 
-    static final String MSG_STYLE = "-fx-background-color: white; "
-            + "-fx-border-color: black; -fx-border-width: 1;"
+    static final String MSG_STYLE = 
+             "-fx-border-color: grey; -fx-border-width: 1;"
             + "-fx-border-radius: 10px;"
             + "-fx-background-radius: 10px;"
             + "-fx-padding: 8px; "
@@ -134,6 +143,8 @@ public class JfxView implements PropertyChangeListener {
 
     private VBox createMessageWidget(final Message m, final MessageData d, final User u) {
         VBox msgBox = new VBox();
+        msgBox.getStyleClass().add("userMsgBox");
+
         HBox buttonBox = new HBox();
         String bookmarkText;
         boolean bookmarked = d.isBookmarked();
@@ -143,6 +154,8 @@ public class JfxView implements PropertyChangeListener {
             bookmarkText = "Click to bookmark";
         }
         Button bookButton = new Button(bookmarkText);
+        bookButton.getStyleClass().add("bookButton");
+
         bookButton.setOnAction(e -> {
             if (bookButton.getText().equals("Click to bookmark")) {
                 bookButton.setText("⭐");
@@ -156,6 +169,8 @@ public class JfxView implements PropertyChangeListener {
 
         String deleteButtontext = "x";
         Button deleteButton = new Button(deleteButtontext);
+        deleteButton.getStyleClass().add("deleteButton");
+
         deleteButton.setOnAction(e -> {
             this.controller.deleteMessage(m);
         });
@@ -170,10 +185,11 @@ public class JfxView implements PropertyChangeListener {
         msgBox.getChildren().add(label);
 
         final Label date = new Label(m.getDatePublish());
+        date.getStyleClass().add("labelOther");
         msgBox.getChildren().add(date);
 
         final Label score = new Label("Score: " + d.getScore());
-        score.setTextFill(Color.LIGHTGRAY);
+        score.getStyleClass().add("labelOther");
         msgBox.getChildren().add(score);
 
         msgBox.setStyle(MSG_STYLE);
@@ -181,8 +197,9 @@ public class JfxView implements PropertyChangeListener {
     }
 
     private Pane createInputWidget() {
-        final Pane input = new HBox();
+        final Pane input = new HBox();  
         TextArea t = new TextArea();
+        t.getStyleClass().add("text-area");
         t.setMaxSize(200, 150);
         t.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER && e.isControlDown() 
@@ -192,6 +209,7 @@ public class JfxView implements PropertyChangeListener {
             }
         });
         Button s = new Button("Publish");
+        s.getStyleClass().add("publishButton");
 
         s.setDisable(true);
         t.textProperty().addListener((observable, oldValue, newValue) -> {
