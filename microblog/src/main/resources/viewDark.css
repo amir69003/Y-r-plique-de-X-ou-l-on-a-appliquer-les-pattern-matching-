@@ -1,0 +1,134 @@
+/* Styles globaux */
+.root {
+    -fx-background-color: #1E1E1E;
+    //-fx-padding: 10px;
+}
+
+.label, 
+.message-box .label, 
+.button {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+    -fx-font-weight: bold;
+}
+
+.label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.labelOther {
+    -fx-font-size: 12px;
+    -fx-text-fill: #B0B0B0;
+    -fx-font-weight: normal;
+}
+
+.button {
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.deleteButton {
+    -fx-background-color: #FF5555;
+}
+
+.publishButton {
+    -fx-background-color: #0063B2;
+}
+
+.bookButton {
+    -fx-background-color: #FFDE21;
+}
+
+/* Zones de contenu */
+.hbox, 
+.userBox, 
+.userMsgBox, 
+.scroll-pane {
+    -fx-background-color: #2D2D2D;
+}
+
+.hbox {
+    -fx-border-color: #444444;
+    -fx-spacing: 15px;
+    -fx-padding: 10px;
+}
+
+.scroll-pane {
+    -fx-border-color: #2D2D2D;
+}
+
+.scroll-pane > .corner {
+    -fx-background-color: #2D2D2D;
+}
+
+.scroll-pane, 
+.scroll-bar:horizontal, 
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:horizontal .track, 
+.scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 0em;
+}
+
+.scroll-bar:horizontal .thumb, 
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #AAAAAA;
+    -fx-background-radius: 5em;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.increment-button, 
+.decrement-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Boîte de message */
+.message-box {
+    -fx-background-color: #3C3C3C;
+    -fx-border-color: #444444;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 10px;
+    //-fx-margin: 5px;
+}
+
+.text-area {
+    -fx-background-color: #2D2D2D;
+    -fx-border-color: #555555;
+    -fx-border-radius: 10px;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 14px; 
+    -fx-font-weight: bold;
+    -fx-text-fill: #000000;
+}
+.text-area .content {
+    -fx-fill: #000000;
+}
+
+.combo-box {
+    -fx-background-color: #3C3C3C;
+    -fx-border-radius: 3px; 
+    -fx-border-color: #0063B2; 
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px; 
+    -fx-text-fill: #FFFFFF; 
+    -fx-background-insets: 0, 1; 
+    -fx-font-weight: bold;
+    -fx-border-width: 3px;
+}
+
+.combo-box .combo-box-popup .list-cell:filled:selected {
+    -fx-text-fill: #FFFFFF;
+}

@@ -74,7 +74,10 @@ public class JfxView implements PropertyChangeListener {
             ScrollPane p = new ScrollPane();
             //p.getStyleClass().add("userBox");
 
+
             VBox userBox = new VBox();
+            userBox.setAlignment(Pos.CENTER);
+
             userBox.getStyleClass().add("userBox");
             p.setMinWidth(300);
             p.setContent(userBox);
@@ -82,8 +85,7 @@ public class JfxView implements PropertyChangeListener {
 
 
             VBox userMsgBox = new VBox();
-            //userMsgBox.getStyleClass().add("userBox");
-
+            
             ComboBox<ScoreStrategy> strategyBox = new ComboBox<>();
             strategyBox.getItems().addAll(model.getStrategys());
 
@@ -94,6 +96,21 @@ public class JfxView implements PropertyChangeListener {
             
             
             Label userID = new Label(u.getId());
+            Label stratLabel = new Label("Strat au choix");
+            stratLabel.setAlignment(Pos.TOP_RIGHT);
+            Label modeLabel = new Label("Mode aux choix");
+            modeLabel.setAlignment(Pos.TOP_RIGHT);
+
+            ComboBox<ThemeStrategy> themeBox = new ComboBox<>();
+            themeBox.getItems().addAll(NormalTheme.getInstance(), 
+                                        DarkTheme.getInstance()); 
+        
+            // themeBox.setOnAction(e -> {
+            //     ThemeStrategy selectedTheme = themeBox.getValue();
+            //     if (selectedTheme != null) {
+            //         selectedTheme.applyTheme(userBox.getScene()); // Applique le thème à la scène
+            //     }
+            // });
 
             Pane textBox = createInputWidget();
             //textBox.getStyleClass().add("userBox");
