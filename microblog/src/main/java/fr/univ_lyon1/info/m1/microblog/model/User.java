@@ -1,14 +1,12 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
-import fr.univ_lyon1.info.m1.microblog.view.ThemeStrategy;
-
 /**
  * User of the application.
  */
 public class User {
     private String id;
     private ScoreStrategy strategy;
-    private ThemeStrategy themeStrat;
+    private String themeStrat;
 
     @Override
     public int hashCode() {
@@ -53,11 +51,11 @@ public class User {
         this.strategy = strategy;
     }
     
-    public ThemeStrategy getThemeStrategy() {
-        return themeStrat;
+    public String getThemeStrategy() {
+        return this.themeStrat;
     }
 
-    public void setThemeStrategy(final ThemeStrategy themeStrate) {
+    public void setThemeStrategy(final String themeStrate) {
         this.themeStrat = themeStrate;
     }
 

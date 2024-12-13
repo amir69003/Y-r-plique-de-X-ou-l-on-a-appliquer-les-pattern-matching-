@@ -1,5 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog;
 
+import fr.univ_lyon1.info.m1.microblog.model.ExampleMessages;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 import fr.univ_lyon1.info.m1.microblog.model.database.InitDB;
 import fr.univ_lyon1.info.m1.microblog.view.JfxView;
@@ -18,13 +19,11 @@ public class App extends Application {
     public void start(final Stage stage) throws Exception {
         InitDB i = new InitDB();
         final Y y = new Y();
-        //ExampleMessages e = new ExampleMessages(y);
+        ExampleMessages e = new ExampleMessages(y);
         JfxView v = new JfxView(y, stage, 600, 600);
 
         // Second view (uncomment to activate)
         //JfxView v2 = new JfxView(y, new Stage(), 400, 400);
-
-
     }
 
     /**

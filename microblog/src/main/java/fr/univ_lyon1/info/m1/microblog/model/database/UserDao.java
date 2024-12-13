@@ -19,9 +19,9 @@ public class UserDao implements Dao<String, User> {
 
     @Override
     public void update(final String id, final User user) {
-        String sql = "UPDATE Users SET id = ?, strategy = ? WHERE id = ?";
+        String sql = "UPDATE Users SET id = ?, strategy = ?, theme = ? WHERE id = ?";
         String strategy = user.getStrategy().getClass().getSimpleName();
-        QuerySql.query(sql, user.getId(), strategy, id);
+        QuerySql.query(sql, user.getId(), strategy, user.getThemeStrategy(), id);
     }
 
     /**
@@ -30,9 +30,9 @@ public class UserDao implements Dao<String, User> {
      */
     @Override
     public void add(final User user) {
-        String sql = "INSERT OR IGNORE INTO Users (id, strategy) VALUES (?, ?)";
+        String sql = "INSERT OR IGNORE INTO Users (id, strategy, theme) VALUES (?, ?, ?)";
         String strategy = user.getStrategy().getClass().getSimpleName();
-        QuerySql.query(sql, user.getId(), strategy);
+        QuerySql.query(sql, user.getId(), strategy, user.getThemeStrategy());
     }
 
     /** Get all the users in the database. */
@@ -48,10 +48,12 @@ public class UserDao implements Dao<String, User> {
             while (res.next()) {
                 String id = res.getString("id");
                 String strategyName = res.getString("strategy");
+                String theme = res.getString("theme");
 
                 User user = new User(id);
                 ScoreStrategy strategy = new ScoreStrategyFromString().createStrategy(strategyName);
                 user.setStrategy(strategy);
+                user.setThemeStrategy(theme);
                 users.add(user);
             }
             result.getValue().close();
@@ -72,10 +74,12 @@ public class UserDao implements Dao<String, User> {
         try {
             String userId = res.getString("id");
             String strategyName = res.getString("strategy");
+            String theme = res.getString("theme");
 
             User user = new User(userId);
             ScoreStrategy strategy = new ScoreStrategyFromString().createStrategy(strategyName);
             user.setStrategy(strategy);
+            user.setThemeStrategy(theme);
 
             result.getValue().close();
             return user;

@@ -39,6 +39,7 @@ public class Controller {
 
     /** Set the strategy to choose the theme. */
     public void setThemeSelected(final ThemeStrategy s, final User user) {
-        model.setThemeStrategy(s, user);
+        String theme = s.getClass().getSimpleName();
+        model.setThemeStrategy(theme, user);
     }
 }

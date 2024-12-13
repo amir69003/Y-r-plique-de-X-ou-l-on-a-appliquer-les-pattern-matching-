@@ -1,6 +1,7 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -12,9 +13,6 @@ import java.util.Map.Entry;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import org.junit.jupiter.api.Test;
-
-
-import java.time.ZoneId;
 
 /**
  *  Test message list manipulations with Moderation Strategy.

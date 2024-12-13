@@ -14,7 +14,6 @@ import java.util.Map.Entry;
 import fr.univ_lyon1.info.m1.microblog.model.database.MessageDao;
 import fr.univ_lyon1.info.m1.microblog.model.database.MessageDataDao;
 import fr.univ_lyon1.info.m1.microblog.model.database.UserDao;
-import fr.univ_lyon1.info.m1.microblog.view.ThemeStrategy;
 import javafx.util.Pair;
 
 /**
@@ -49,7 +48,7 @@ public class Y {
     }
 
     /** Set theme method for specified user. */
-    public void setThemeStrategy(final ThemeStrategy strategy, final User user) {
+    public void setThemeStrategy(final String strategy, final User user) {
         user.setThemeStrategy(strategy);
         users.update(user.getId(), user);
 
@@ -72,6 +71,7 @@ public class Y {
     public void createUser(final String id) {
         User user = new User(id);
         user.setStrategy(RevelantPostStrategy.getInstance());
+        user.setThemeStrategy("NormalTheme");
         users.add(user);
         this.support.firePropertyChange("update", null, null);
     }

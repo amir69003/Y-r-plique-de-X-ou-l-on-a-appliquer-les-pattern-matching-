@@ -13,8 +13,9 @@ public class InitDB {
 
     private void createUserTable() {
         String sql = "CREATE TABLE IF NOT EXISTS Users (" 
-            + "id TEXT PRIMARY KEY ,"
-            + "strategy TEXT)";
+            + "id TEXT PRIMARY KEY,"
+            + "strategy TEXT,"
+            + "theme TEXT)";
         QuerySql.query(sql);
     }
 

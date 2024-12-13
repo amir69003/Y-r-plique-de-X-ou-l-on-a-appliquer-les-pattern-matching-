@@ -103,7 +103,9 @@ public class JfxView implements PropertyChangeListener {
             ComboBox<ThemeStrategy> themeBox = new ComboBox<>();
             themeBox.getItems().addAll(NormalTheme.getInstance(), 
                                         DarkTheme.getInstance()); 
-            themeBox.setValue(u.getThemeStrategy());
+
+            ThemeStrategy s = new ThemeFromString().createStrategy(u.getThemeStrategy());
+            themeBox.setValue(s);
              
             themeBox.setOnAction(e -> {
                 controller.setThemeSelected(themeBox.getValue(), u);
