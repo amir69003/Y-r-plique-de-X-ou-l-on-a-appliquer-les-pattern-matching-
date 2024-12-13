@@ -45,20 +45,12 @@
     -fx-font-size: 12px;
     -fx-font-weight: normal;
 }
-
-.button.dark-mode {
-    -fx-text-fill: #FFFFFF;
-}
-
-.button.light-mode {
-    -fx-text-fill: #000000;
-}
-
 .button {
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-padding: 5px 10px;
     -fx-font-size: 12px;
+    -fx-text-fill: #FFFFFF;
 }
 
 .deleteButton {
@@ -193,16 +185,18 @@
     -fx-fill: #000000;
 }
 
-.combo-box.dark-mode {
+.themeBox {
     -fx-background-color: #3C3C3C;
     -fx-border-color: #0063B2; 
     -fx-text-fill: #FFFFFF; 
 }
 
-.combo-box.light-mode {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #0063B2; 
-    -fx-text-fill: #000000; 
+
+.combo-box .list-cell 
+{
+    -fx-background: black;
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-base-color;
 }
 
 .combo-box {
@@ -216,4 +210,61 @@
 
 .combo-box .combo-box-popup .list-cell:filled:selected {
     -fx-text-fill: #FFFFFF;
+} 
+
+/* Light Mode Styles */
+/* 
+.combo-box.light-mode {
+    -fx-padding: 5 10;
+    -fx-background-color: #fff;
+    -fx-border-color: #aaa;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
 }
+
+.combo-box.light-mode .list-cell {
+    -fx-background-color: transparent;
+    -fx-font-size: 10px;
+    -fx-padding: 5 10;
+}
+
+.combo-box.light-mode .list-cell:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+.combo-box.light-mode .arrow {
+    -fx-background-color: #ddd;
+}
+
+/* Dark Mode Styles */
+.root.dark-mode {
+    -fx-background-color: #1e1e2f;
+    -fx-font-size: 10px;
+    -fx-text-fill: #f4f4f9;
+    -fx-border-color: #333;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.combo-box {
+    -fx-padding: 5 10;
+    -fx-background-color: #2b2b3d;
+    -fx-border-color: #555;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-font-size: 10px;
+    -fx-padding: 5 10;
+}
+
+.combo-box .list-cell:hover {
+    -fx-background-color: #444;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #666;
+} */

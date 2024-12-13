@@ -74,7 +74,7 @@ public class JfxView implements PropertyChangeListener {
             //p.getStyleClass().add("userBox");
 
 
-            VBox userBox = new VBox();
+            VBox userBox = new VBox(1);
             userBox.setAlignment(Pos.CENTER);
 
             userBox.getStyleClass().add("userBox");
@@ -97,32 +97,33 @@ public class JfxView implements PropertyChangeListener {
             Label userID = new Label(u.getId());
             Label stratLabel = new Label("Strat au choix");
             stratLabel.setAlignment(Pos.TOP_RIGHT);
-            Label modeLabel = new Label("Mode aux choix");
+            Label modeLabel = new Label("Theme aux choix");
             modeLabel.setAlignment(Pos.TOP_RIGHT);
 
             ComboBox<ThemeStrategy> themeBox = new ComboBox<>();
+            themeBox.getStyleClass().add("themeBox");
             themeBox.getItems().addAll(NormalTheme.getInstance(), 
                                         DarkTheme.getInstance()); 
 
             ThemeStrategy s = new ThemeFromString().createStrategy(u.getThemeStrategy());
             themeBox.setValue(s);
-             
+            themeBox.getValue().applyTheme(userBox);
             themeBox.setOnAction(e -> {
                 controller.setThemeSelected(themeBox.getValue(), u);
-                update();
+                themeBox.getValue().applyTheme(userBox);
             });
 
 
             //pour tester
-            sombre = !sombre;
+            //sombre = !sombre;
             //userBox.getStyleClass().add("label");
-            if (sombre) {
-                userBox.getStyleClass().add("dark-mode");
-                userBox.getStyleClass().remove("light-mode");
-            } else {
-                userBox.getStyleClass().remove("dark-mode");
-                userBox.getStyleClass().add("light-mode");
-            }
+            // if (sombre) {
+            //     userBox.getStyleClass().add("dark-mode");
+            //     userBox.getStyleClass().remove("light-mode");
+            // } else {
+            //     userBox.getStyleClass().remove("dark-mode");
+            //     userBox.getStyleClass().add("light-mode");
+            // }
             
 
             //themeBox.setOnAction(e -> {
@@ -135,7 +136,8 @@ public class JfxView implements PropertyChangeListener {
             Pane textBox = createInputWidget();
             //textBox.getStyleClass().add("userBox");
 
-            userBox.getChildren().addAll(userID, strategyBox, userMsgBox, textBox);
+            userBox.getChildren().addAll(userID, stratLabel, strategyBox, 
+                                        modeLabel, themeBox, userMsgBox, textBox);
         }
     }
 
@@ -158,7 +160,7 @@ public class JfxView implements PropertyChangeListener {
             VBox userBox = (VBox) scroll.getContent();
             Label userID = (Label) userBox.getChildren().get(0);
             if (userID.getText().equals(user.getId())) {
-                VBox userMsg = (VBox) userBox.getChildren().get(2);
+                VBox userMsg = (VBox) userBox.getChildren().get(5);
                 userMsg.getChildren().clear();
                 for (Entry<Message, MessageData> e : messagesData.entrySet()) {
                         Message m = e.getKey();
