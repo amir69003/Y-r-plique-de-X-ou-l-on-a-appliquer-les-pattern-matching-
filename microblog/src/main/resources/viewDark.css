@@ -1,7 +1,9 @@
-/* Styles globaux */
-.root {
-    -fx-background-color: #1E1E1E;
-    //-fx-padding: 10px;
+.root.dark-mode {
+    -fx-background-color: #110e35;
+}
+
+.root.light-mode {
+    -fx-background-color: #F0F0F0;
 }
 
 .label, 
@@ -11,15 +13,45 @@
     -fx-font-weight: bold;
 }
 
+.label.dark-mode {
+    -fx-text-fill: #FFFFFF;
+}
+
+.userBox.dark-mode .label {
+    -fx-text-fill: #FFFFFF;
+}
+
+.userBox.light-mode .label {
+    -fx-text-fill: #000000;
+}
+
+.label.light-mode {
+    -fx-text-fill: #000000;
+}
+
 .label {
     -fx-font-size: 16px;
-    -fx-text-fill: #FFFFFF;
+}
+
+.labelOther.dark-mode {
+    -fx-text-fill: #B0B0B0;
+}
+
+.labelOther.light-mode {
+    -fx-text-fill: #606060;
 }
 
 .labelOther {
     -fx-font-size: 12px;
-    -fx-text-fill: #B0B0B0;
     -fx-font-weight: normal;
+}
+
+.button.dark-mode {
+    -fx-text-fill: #FFFFFF;
+}
+
+.button.light-mode {
+    -fx-text-fill: #000000;
 }
 
 .button {
@@ -27,7 +59,6 @@
     -fx-background-radius: 5px;
     -fx-padding: 5px 10px;
     -fx-font-size: 12px;
-    -fx-text-fill: #FFFFFF;
 }
 
 .deleteButton {
@@ -42,12 +73,22 @@
     -fx-background-color: #FFDE21;
 }
 
-/* Zones de contenu */
-.hbox, 
-.userBox, 
-.userMsgBox, 
-.scroll-pane {
-    -fx-background-color: #2D2D2D;
+/* ====================== */
+/* Zones de contenu       */
+/* ====================== */
+.hbox.dark-mode, 
+.userBox.dark-mode, 
+.userMsgBox.dark-mode, 
+.scroll-pane.dark-mode {
+    -fx-background-color: #110e35;
+    -fx-text-fill: #FFFFFF;
+}
+
+.hbox.light-mode, 
+.userBox.light-mode, 
+.userMsgBox.light-mode, 
+.scroll-pane.light-mode {
+    -fx-background-color: #F8F8F8;
 }
 
 .hbox {
@@ -56,12 +97,20 @@
     -fx-padding: 10px;
 }
 
-.scroll-pane {
+.scroll-pane.dark-mode {
     -fx-border-color: #2D2D2D;
 }
 
-.scroll-pane > .corner {
+.scroll-pane.light-mode {
+    -fx-border-color: #C0C0C0;
+}
+
+.scroll-pane > .corner.dark-mode {
     -fx-background-color: #2D2D2D;
+}
+
+.scroll-pane > .corner.light-mode {
+    -fx-background-color: #F8F8F8;
 }
 
 .scroll-pane, 
@@ -77,10 +126,14 @@
     -fx-background-radius: 0em;
 }
 
-.scroll-bar:horizontal .thumb, 
-.scroll-bar:vertical .thumb {
+.scroll-bar:horizontal .thumb.dark-mode, 
+.scroll-bar:vertical .thumb.dark-mode {
     -fx-background-color: #AAAAAA;
-    -fx-background-radius: 5em;
+}
+
+.scroll-bar:horizontal .thumb.light-mode, 
+.scroll-bar:vertical .thumb.light-mode {
+    -fx-background-color: #888888;
 }
 
 .scroll-pane .viewport {
@@ -93,37 +146,69 @@
     -fx-border-color: transparent;
 }
 
-/* Boîte de message */
-.message-box {
+/* ====================== */
+/* Boîte de message       */
+/* ====================== */
+.message-box.dark-mode {
     -fx-background-color: #3C3C3C;
     -fx-border-color: #444444;
+    -fx-text-fill: #FFFFFF;
+}
+
+.message-box.light-mode {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D0D0D0;
+}
+
+.message-box {
     -fx-border-width: 1px;
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
     -fx-padding: 10px;
-    //-fx-margin: 5px;
+}
+
+.text-area.dark-mode {
+    -fx-background-color: #2D2D2D;
+    -fx-border-color: #555555;
+}
+
+.text-area.light-mode {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #000000;
+    -fx-border-color: #A0A0A0;
 }
 
 .text-area {
-    -fx-background-color: #2D2D2D;
-    -fx-border-color: #555555;
     -fx-border-radius: 10px;
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
     -fx-font-size: 14px; 
     -fx-font-weight: bold;
-    -fx-text-fill: #000000;
 }
-.text-area .content {
+
+.text-area .content.dark-mode {
+    -fx-fill: #FFFFFF;
+}
+
+.text-area .content.light-mode {
     -fx-fill: #000000;
 }
 
-.combo-box {
+.combo-box.dark-mode {
     -fx-background-color: #3C3C3C;
-    -fx-border-radius: 3px; 
     -fx-border-color: #0063B2; 
+    -fx-text-fill: #FFFFFF; 
+}
+
+.combo-box.light-mode {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #0063B2; 
+    -fx-text-fill: #000000; 
+}
+
+.combo-box {
+    -fx-border-radius: 3px; 
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
     -fx-font-size: 10px; 
-    -fx-text-fill: #FFFFFF; 
     -fx-background-insets: 0, 1; 
     -fx-font-weight: bold;
     -fx-border-width: 3px;

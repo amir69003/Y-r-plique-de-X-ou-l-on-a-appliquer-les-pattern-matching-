@@ -32,7 +32,7 @@ public class JfxView implements PropertyChangeListener {
     private final Y model;
     private final HBox users;
     private final Controller controller;
-
+    private boolean sombre = true;
     /**
      * Main view of the application.
      */
@@ -58,8 +58,7 @@ public class JfxView implements PropertyChangeListener {
         this.model.addListener(this);
         // Everything's ready: add it to the scene and display it
         final Scene scene = new Scene(root, width, height);
-        //scene.getStylesheets().add("file:view.css");
-        scene.getStylesheets().add(getClass().getResource("/view.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("/viewDark.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
     }
@@ -88,13 +87,13 @@ public class JfxView implements PropertyChangeListener {
             
             ComboBox<ScoreStrategy> strategyBox = new ComboBox<>();
             strategyBox.getItems().addAll(model.getStrategys());
-
+            
             strategyBox.setOnAction(e -> {
                 controller.setStrategySelected(strategyBox.getValue(), u);
                 update();
-             });
-            
-            
+            });
+
+
             Label userID = new Label(u.getId());
             Label stratLabel = new Label("Strat au choix");
             stratLabel.setAlignment(Pos.TOP_RIGHT);
@@ -104,8 +103,27 @@ public class JfxView implements PropertyChangeListener {
             ComboBox<ThemeStrategy> themeBox = new ComboBox<>();
             themeBox.getItems().addAll(NormalTheme.getInstance(), 
                                         DarkTheme.getInstance()); 
-        
-            // themeBox.setOnAction(e -> {
+            themeBox.setValue(u.getThemeStrategy());
+             
+            themeBox.setOnAction(e -> {
+                controller.setThemeSelected(themeBox.getValue(), u);
+                update();
+            });
+
+
+            //pour tester
+            sombre = !sombre;
+            //userBox.getStyleClass().add("label");
+            if (sombre) {
+                userBox.getStyleClass().add("dark-mode");
+                userBox.getStyleClass().remove("light-mode");
+            } else {
+                userBox.getStyleClass().remove("dark-mode");
+                userBox.getStyleClass().add("light-mode");
+            }
+            
+
+            //themeBox.setOnAction(e -> {
             //     ThemeStrategy selectedTheme = themeBox.getValue();
             //     if (selectedTheme != null) {
             //         selectedTheme.applyTheme(userBox.getScene()); // Applique le thème à la scène
@@ -161,7 +179,7 @@ public class JfxView implements PropertyChangeListener {
     private VBox createMessageWidget(final Message m, final MessageData d, final User u) {
         VBox msgBox = new VBox();
         msgBox.getStyleClass().add("userMsgBox");
-
+        //msgBox.getStyleClass().add("dark-mode");
         HBox buttonBox = new HBox();
         String bookmarkText;
         boolean bookmarked = d.isBookmarked();

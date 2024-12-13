@@ -1,6 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
-import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
 
 /** Class to applicate the Dark Theme. */
 public final class DarkTheme implements ThemeStrategy {
@@ -19,9 +19,9 @@ public final class DarkTheme implements ThemeStrategy {
      * Apply the Normal Theme.
      */
     @Override
-    public void applyTheme(final Scene scene) {
-        scene.getStylesheets().clear();
-        scene.getStylesheets().add(getClass().getResource("/viewDark.css").toExternalForm());
+    public void applyTheme(final VBox v) {
+        v.getStyleClass().add("dark-mode");
+        v.getStyleClass().remove("light-mode");
     }
     
       @Override

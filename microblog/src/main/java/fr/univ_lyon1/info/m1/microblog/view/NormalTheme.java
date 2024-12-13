@@ -1,6 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
-import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
 
 /**
 * Class to applicate the Normal Theme.
@@ -21,9 +21,9 @@ public final class NormalTheme implements ThemeStrategy {
      * Apply the Normal Theme.
      */
     @Override
-    public void applyTheme(final Scene scene) {
-        scene.getStylesheets().clear();
-        scene.getStylesheets().add(getClass().getResource("/view.css").toExternalForm());
+    public void applyTheme(final VBox v) {
+        v.getStyleClass().remove("dark-mode");
+        v.getStyleClass().add("light-mode");
     }
     /**
      * Name of the Theme.
