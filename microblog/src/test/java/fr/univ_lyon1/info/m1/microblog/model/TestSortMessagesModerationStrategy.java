@@ -36,15 +36,17 @@ public class TestSortMessagesModerationStrategy {
                 .atStartOfDay(ZoneId.systemDefault())
                 .toInstant());
 
-                Message m1 = new Message("spam, fake!");
+                User temp = new User("temp", Role.USER);
+
+                Message m1 = new Message("spam, fake!", temp);
                 add(msgs, m1);
-                Message m2 = new Message("spam, you!");
+                Message m2 = new Message("spam, you!", temp);
                 add(msgs, m2);
-                Message m3 = new Message("What is this message ?");
+                Message m3 = new Message("What is this message ?", temp);
                 add(msgs, m3);
-                Message m4 = new Message("This is message with score 1", dateMinus2DaysAsDate);
+                Message m4 = new Message("This is message with score 1", dateMinus2DaysAsDate, temp);
                 add(msgs, m4);
-                Message m5 = new Message("This is message with score 0", dateMinus2WeeksAsDate);
+                Message m5 = new Message("This is message with score 0", dateMinus2WeeksAsDate, temp);
                 add(msgs, m5); 
 
 

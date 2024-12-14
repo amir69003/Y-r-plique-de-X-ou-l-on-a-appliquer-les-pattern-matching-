@@ -22,6 +22,8 @@ import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -205,18 +207,29 @@ public class JfxView implements PropertyChangeListener {
             }
         });
         buttonBox.getChildren().add(bookButton);
+        
 
-        String deleteButtontext = "x";
-        Button deleteButton = new Button(deleteButtontext);
-        deleteButton.getStyleClass().add("deleteButton");
+            
+        Label nameUser = new Label("@" + m.getOwner().getId());
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        deleteButton.setOnAction(e -> {
-            this.controller.deleteMessage(m);
-        });
-        buttonBox.getChildren().add(deleteButton);
-        buttonBox.setAlignment(Pos.TOP_RIGHT);
+        if(model.canDelete(u, m)){
+            String deleteButtontext = "x";
+            Button deleteButton = new Button(deleteButtontext);
+            deleteButton.getStyleClass().add("deleteButton");
 
-        msgBox.getChildren().add(buttonBox);
+            deleteButton.setOnAction(e -> {
+                this.controller.deleteMessage(m);
+            });
+            buttonBox.getChildren().add(deleteButton);
+        }
+            
+            
+        HBox boxIdUser = new HBox(nameUser, spacer, buttonBox);
+
+        msgBox.getChildren().addAll(boxIdUser);
+        
 
 
         //ICI ON AJOUTE POUR QUE CA S'AFFICHE

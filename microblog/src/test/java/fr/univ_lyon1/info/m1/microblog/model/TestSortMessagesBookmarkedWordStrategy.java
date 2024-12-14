@@ -47,16 +47,18 @@ public class TestSortMessagesBookmarkedWordStrategy {
                 dateMinus3Weeks
                 .atStartOfDay(ZoneId.systemDefault())
                 .toInstant());
+                
+                User temp = new User("temp",Role.USER); 
 
-                Message m1 = new Message("spam, is fake !");
+                Message m1 = new Message("spam, is fake !", temp);
                 add(msgs, m1);
-                Message m2 = new Message("spam, you!", dateMinus3WeeksAsDate);
+                Message m2 = new Message("spam, you!", dateMinus3WeeksAsDate, temp);
                 add(msgs, m2);
-                Message m3 = new Message("What is this message ?", dateMinus3DaysAsDate);
+                Message m3 = new Message("What is this message ?", dateMinus3DaysAsDate, temp);
                 add(msgs, m3);
-                Message m4 = new Message("This is message with score 1", dateMinus2DaysAsDate);
+                Message m4 = new Message("This is message with score 1", dateMinus2DaysAsDate, temp);
                 add(msgs, m4);
-                Message m5 = new Message("This is message with score 0", dateMinus2WeeksAsDate);
+                Message m5 = new Message("This is message with score 0", dateMinus2WeeksAsDate, temp);
                 add(msgs, m5); 
 
 
