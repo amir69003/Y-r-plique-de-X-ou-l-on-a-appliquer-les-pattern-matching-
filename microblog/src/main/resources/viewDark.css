@@ -141,7 +141,7 @@
 /* ====================== */
 /* Boîte de message       */
 /* ====================== */
-.message-box.dark-mode {
+.dark-mode .message-box  {
     -fx-background-color: #3C3C3C;
     -fx-border-color: #444444;
     -fx-text-fill: #FFFFFF;
@@ -159,46 +159,39 @@
     -fx-padding: 10px;
 }
 
-.text-area.dark-mode {
-    -fx-background-color: #2D2D2D;
-    -fx-border-color: #555555;
-}
-
-.text-area.light-mode {
-    -fx-background-color: #FFFFFF;
-    -fx-text-fill: #000000;
-    -fx-border-color: #A0A0A0;
-}
 
 .text-area {
     -fx-border-radius: 10px;
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
     -fx-font-size: 14px; 
     -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 5.0, 5.0);
+}
+.text-area:focused .content {
+	-fx-background-color: white;
+	-fx-background-insets: 0;
+	-fx-background-radius: 0;
 }
 
-.text-area .content.dark-mode {
-    -fx-fill: #FFFFFF;
+.dark-mode .text-area  .content {
+    -fx-background-color: #2D2D2D;
+    -fx-border-color: #555555;
 }
 
-.text-area .content.light-mode {
-    -fx-fill: #000000;
+.light-mode .text-area .content {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #A0A0A0;
 }
 
-.themeBox {
-    -fx-background-color: #3C3C3C;
-    -fx-border-color: #0063B2; 
-    -fx-text-fill: #FFFFFF; 
+.dark-mode .text-area {
+    -fx-text-fill: #FFFFFF !important;
 }
 
-
-.combo-box .list-cell 
-{
-    -fx-background: black;
-    -fx-background-color: transparent;
-    -fx-text-fill: -fx-text-base-color;
+.light-mode .text-area {
+    -fx-text-fill: #000000 !important;
 }
 
+//Combo Box
 .combo-box {
     -fx-border-radius: 3px; 
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
@@ -208,63 +201,58 @@
     -fx-border-width: 3px;
 }
 
-.combo-box .combo-box-popup .list-cell:filled:selected {
-    -fx-text-fill: #FFFFFF;
-} 
+.combo-box .list-cell 
+{
+    -fx-background: black;
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-base-color;
+}
 
-/* Light Mode Styles */
-/* 
-.combo-box.light-mode {
+
+.light-mode .combo-box  {
     -fx-padding: 5 10;
     -fx-background-color: #fff;
     -fx-border-color: #aaa;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
 }
-
-.combo-box.light-mode .list-cell {
-    -fx-background-color: transparent;
+.light-mode .combo-box .list-cell  {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #000000;
     -fx-font-size: 10px;
     -fx-padding: 5 10;
 }
-
-.combo-box.light-mode .list-cell:hover {
-    -fx-background-color: #e0e0e0;
+.light-mode .combo-box .list-cell:hover{
+    -fx-background-color: #D1D1CF;
 }
 
-.combo-box.light-mode .arrow {
-    -fx-background-color: #ddd;
+.dark-mode .combo-box .list-cell:hover {
+    -fx-background-color: #000000;
 }
 
-/* Dark Mode Styles */
-.root.dark-mode {
-    -fx-background-color: #1e1e2f;
-    -fx-font-size: 10px;
-    -fx-text-fill: #f4f4f9;
-    -fx-border-color: #333;
-    -fx-border-width: 1px;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-}
-
-.combo-box {
-    -fx-padding: 5 10;
+.dark-mode .combo-box {
     -fx-background-color: #2b2b3d;
     -fx-border-color: #555;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-}
-
-.combo-box .list-cell {
-    -fx-background-color: transparent;
-    -fx-font-size: 10px;
     -fx-padding: 5 10;
 }
 
-.combo-box .list-cell:hover {
-    -fx-background-color: #444;
+
+.dark-mode .combo-box .list-cell  {
+    -fx-background-color: #2b2b3d;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 10px;
+    -fx-padding: 5 10;
+}
+.dark-mode .combo-box .list-cell:hover {
+    -fx-background-color: #000000;
 }
 
-.combo-box .arrow {
+.dark-mode .combo-box .arrow {
     -fx-background-color: #666;
-} */
+} 
+
+.dark-mode .combo-box .combo-box-popup .list-cell:filled:selected {
+    -fx-text-fill: #D1D1CF;
+} 

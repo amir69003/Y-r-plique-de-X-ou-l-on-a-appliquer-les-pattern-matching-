@@ -238,7 +238,6 @@ public class JfxView implements PropertyChangeListener {
     private Pane createInputWidget() {
         final Pane input = new HBox();  
         TextArea t = new TextArea();
-        t.getStyleClass().add("text-area");
         t.setMaxSize(200, 150);
         t.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER && e.isControlDown() 
