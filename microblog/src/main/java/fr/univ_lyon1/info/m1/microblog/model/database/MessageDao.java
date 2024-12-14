@@ -10,6 +10,7 @@ import java.util.Collection;
 import java.util.Date;
 
 import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.User;
 import javafx.util.Pair;
 
 /**
@@ -17,11 +18,20 @@ import javafx.util.Pair;
  * from a SQLite database.
  */
 public class MessageDao implements Dao<Integer, Message> {
-    
+    private final UserDao userDao;
+
+    public MessageDao(final UserDao usrDao) {
+        this.userDao = usrDao;
+    }
+
     @Override
     public void add(final Message message) {
-        String sql = "INSERT OR IGNORE INTO Message (content, date) VALUES (?, ?)";
-        QuerySql.query(sql, message.getContent(), message.getDatePublish());
+        String sql = "INSERT OR IGNORE INTO Message (owner_id, content, date) VALUES (?, ?, ?)";
+        QuerySql.query(sql, 
+            message.getOwner().getId(), 
+            message.getContent(), 
+            message.getDatePublish()
+        );
 
         sql = "SELECT MAX(id) AS max_id FROM Message";
         Pair<ResultSet, Connection> result = QuerySql.querySelect(sql);
@@ -59,8 +69,9 @@ public class MessageDao implements Dao<Integer, Message> {
                 String idString = res.getString("id");
                 String content = res.getString("content");
                 String dateString = res.getString("date");
+                String ownerId = res.getString("owner_id");
 
-                messages.add(createMessage(idString, content, dateString));
+                messages.add(createMessage(idString, content, dateString, ownerId));
             }
 
             result.getValue().close();
@@ -82,9 +93,10 @@ public class MessageDao implements Dao<Integer, Message> {
             String idString = res.getString("id");
             String content = res.getString("content");
             String dateString = res.getString("date");
+            String ownerId = res.getString("owner_id");
 
             result.getValue().close();
-            return createMessage(idString, content, dateString);
+            return createMessage(idString, content, dateString, ownerId);
 
         } catch (SQLException e) {
             System.out.println("Erreur lors de la recuperation du messages : " 
@@ -95,15 +107,17 @@ public class MessageDao implements Dao<Integer, Message> {
 
     private Message createMessage(final String idString, 
                                   final String content, 
-                                  final String dateString) {
+                                  final String dateString,
+                                  final String ownerId) {
         try {
             String pattern = "dd/MM/yyyy • HH:mm:ss:SSS";
             SimpleDateFormat sdf = new SimpleDateFormat(pattern);
             Date date = sdf.parse(dateString);
 
             int id = Integer.parseInt(idString);
+            User owner = userDao.findOne(ownerId);
 
-            Message message = new Message(content, date);
+            Message message = new Message(content, date, owner);
             message.setId(id);
 
             return message;

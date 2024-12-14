@@ -1,13 +1,13 @@
 {
     "users": [
-        {"id" : "foo"},
-        {"id" : "bar"}
+        {"id" : "foo", "role" : "ADMIN"},
+        {"id" : "bar", "role" : "USER"}
     ],
     "messages" : [
-        {"content" : "Hello, world!", "date" : "-7"},
-        {"content" : "What is this message?", "date" : "-3"},
-        {"content" : "Good bye, world!", "date" : "now"},
-        {"content" : "Hello, you!", "date" : "now"},
-        {"content" : "Hello hello, world world world.", "date" : "now"}
+        {"content" : "Hello, world!", "date" : "-7", "owner" : "foo"},
+        {"content" : "What is this message?", "date" : "-3", "owner" : "bar"},
+        {"content" : "Good bye, world!", "date" : "now", "owner" : "bar"},
+        {"content" : "Hello, you!", "date" : "now", "owner" : "bar"},
+        {"content" : "Hello hello, world world world.", "date" : "now", "owner" : "foo"}
     ]
 }

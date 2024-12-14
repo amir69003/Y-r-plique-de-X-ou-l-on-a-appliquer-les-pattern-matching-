@@ -1,7 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
 import static org.junit.Assert.assertEquals;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,9 +25,9 @@ public final class TestUser {
          */
         @BeforeEach
         public void setUp() {
-                u1 = new User("Amir");
-                u2 = new User("");
-                u3 = new User("Abde");
+                u1 = new User("Amir", Role.ADMIN);
+                u2 = new User("", Role.USER);
+                u3 = new User("Abde", Role.ADMIN);
 
                 u2.setId("Homme");
 
@@ -52,6 +51,15 @@ public final class TestUser {
                 assertEquals("Amir", u1.getId());
                 assertEquals("Homme", u2.getId());
                 assertEquals("Abde", u3.getId());
+        }
+        /**
+         *  Function to test Role of the User.
+         */
+        @Test
+        public void testRoleUser() {
+                assertEquals(Role.ADMIN, u1.getRole());
+                assertEquals(Role.USER, u2.getId());
+                assertEquals(Role.ADMIN, u3.getId());
         }
         
         /**

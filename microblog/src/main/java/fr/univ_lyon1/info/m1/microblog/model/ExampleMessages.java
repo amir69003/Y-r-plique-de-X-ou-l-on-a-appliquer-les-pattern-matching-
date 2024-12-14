@@ -38,23 +38,25 @@ public class ExampleMessages {
             for (Object obj : users) {
                 JSONObject user = (JSONObject) obj;
                 String id = (String) user.get("id");
-                model.createUser(id);
+                Role role = Role.valueOf((String) user.get("role"));
+                model.createUser(id, role);
             }
 
             for (Object obj : messages) {
                 JSONObject message = (JSONObject) obj;
                 String content = (String) message.get("content");
                 String date = (String) message.get("date");
+                String owner = (String) message.get("owner");
 
                 if (date.equals("now")) {
-                    model.add(new Message(content));
+                    model.add(new Message(content, model.getUser(owner)));
                 } else {
                     int minusDay = Integer.parseInt(date);
                     Calendar calendar = Calendar.getInstance();
                     calendar.add(Calendar.DAY_OF_MONTH, minusDay);
 
                     Date minusDate = calendar.getTime();
-                    model.add(new Message(content, minusDate));
+                    model.add(new Message(content, minusDate, model.getUser(owner)));
                 }
             }
 

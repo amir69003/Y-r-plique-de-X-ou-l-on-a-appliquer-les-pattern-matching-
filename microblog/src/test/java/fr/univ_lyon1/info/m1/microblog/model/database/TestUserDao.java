@@ -14,6 +14,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import fr.univ_lyon1.info.m1.microblog.model.Role;
 import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategyFromString;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import javafx.util.Pair;
@@ -42,7 +43,7 @@ public final class TestUserDao {
 
     @Test
     void testAdd() {
-        User user = new User("Test% toto");
+        User user = new User("Test% toto", Role.ADMIN);
         user.setStrategy(new ScoreStrategyFromString().createStrategy("ChronologicalPostStrategy"));
         user.setThemeStrategy("NormalTheme");
         userDao.add(user);
@@ -72,12 +73,12 @@ public final class TestUserDao {
 
     @Test 
     void testUpdate() {
-        User temp = new User("Test% toto");
+        User temp = new User("Test% toto", Role.ADMIN);
         temp.setStrategy(new ScoreStrategyFromString().createStrategy("ChronologicalPostStrategy"));
         temp.setThemeStrategy("white");
         userDao.add(temp);
 
-        User user = new User("Test% totoUpdate");
+        User user = new User("Test% totoUpdate", Role.ADMIN);
         user.setStrategy(new ScoreStrategyFromString().createStrategy("RevelantPostStrategy"));
         user.setThemeStrategy("dark");
 
@@ -91,12 +92,14 @@ public final class TestUserDao {
             String id = res.getString("id");
             String strategy = res.getString("strategy");
             String theme = res.getString("theme");
+            Role role = Role.valueOf(res.getString("role"));
 
             result.getValue().close();
 
             assertEquals(id, "Test% totoUpdate");
             assertEquals(strategy, "RevelantPostStrategy");
             assertEquals(theme, "dark");
+            assertEquals(role, Role.ADMIN);
 
 
         } catch (SQLException e) {
@@ -107,7 +110,7 @@ public final class TestUserDao {
 
     @Test 
     void testFindOne() {
-        User temp = new User("Test% totoUpdate");
+        User temp = new User("Test% totoUpdate", Role.ADMIN);
         temp.setStrategy(new ScoreStrategyFromString().createStrategy("RevelantPostStrategy"));
         temp.setThemeStrategy("dark");
         userDao.add(temp);
@@ -124,7 +127,7 @@ public final class TestUserDao {
 
     @Test 
     void testDelete() {
-        User temp = new User("Test% totoUpdate");
+        User temp = new User("Test% totoUpdate", Role.ADMIN);
         temp.setStrategy(new ScoreStrategyFromString().createStrategy("RevelantPostStrategy"));
         temp.setThemeStrategy("dark");
         userDao.add(temp);
@@ -150,7 +153,7 @@ public final class TestUserDao {
     void testFindAll() {
         List<User> users = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
-            User user = new User("Test% toto" + i);
+            User user = new User("Test% toto" + i, Role.USER);
             user.setStrategy(new ScoreStrategyFromString().createStrategy("RevelantPostStrategy"));
             user.setThemeStrategy("dark");
             
@@ -169,6 +172,7 @@ public final class TestUserDao {
             assertEquals(users.get(i).getId(), usersFindAll.get(i).getId());
             assertEquals(users.get(i).getStrategy(), usersFindAll.get(i).getStrategy());
             assertEquals(users.get(i).getThemeStrategy(), usersFindAll.get(i).getThemeStrategy());
+            assertEquals(users.get(i).getRole(), Role.USER);
         }
     }
 

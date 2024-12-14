@@ -10,6 +10,8 @@ public class Message {
     private final String content;
     private final String datePublish;
     private int id;
+    private User owner;
+
 
     public String getContent() {
         return content;
@@ -26,6 +28,10 @@ public class Message {
         this.id = idMessage;
     }
 
+    public User getOwner() {
+        return this.owner;
+    }
+
     /**
      * Build a Message object from it's (String) content.
      */
@@ -38,13 +44,27 @@ public class Message {
     }
     
     /**
+     * Build a Message object from it's (String) content
+     * and the owner of the message.
+     */
+    public Message(final String content, final User u) {
+        this.content = content;
+        //ici on initialise le format de la date puis avec newDate() on recupére la date récente
+        String pattern = "dd/MM/yyyy • HH:mm:ss:SSS";
+        SimpleDateFormat sdf = new SimpleDateFormat(pattern);
+        this.datePublish = sdf.format(new Date());
+        this.owner = u;
+    }
+    
+    /**
      * Build a Message object from it's (String) content with possibility to personalize the date.
      */
-    public Message(final String content, final Date date) {
+    public Message(final String content, final Date date, final User u) {
         this.content = content;
         //ici on initialise le format de la date puis avec newDate() on recupére la date récente
         String pattern = "dd/MM/yyyy • HH:mm:ss:SSS";
         SimpleDateFormat sdf = new SimpleDateFormat(pattern);
         this.datePublish = sdf.format(date);
+        this.owner = u;
     }
 }

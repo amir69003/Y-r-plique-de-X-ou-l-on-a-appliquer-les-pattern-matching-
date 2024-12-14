@@ -14,6 +14,7 @@ public class MessageData {
      */
     private boolean isBookmarked = false;
     private int score = -1;
+    private User owner;
     private Set<String> words = new HashSet<>();
     
     private final Pair<User, Message> id;
@@ -27,6 +28,19 @@ public class MessageData {
 
     public Pair<User, Message> getId() {
         return this.id;
+    }
+
+    public User getOwner() {
+        return this.owner;
+    }
+
+    public void setOwner(final User user) {
+        this.owner = user;
+    }
+
+    public boolean canDelete() {
+        return (owner.getRole() == Role.ADMIN)
+            || ((owner.getId().equals(id.getKey().getId())));
     }
 
     /**

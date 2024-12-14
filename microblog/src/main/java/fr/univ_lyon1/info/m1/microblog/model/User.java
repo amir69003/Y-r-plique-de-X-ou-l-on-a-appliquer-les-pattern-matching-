@@ -7,6 +7,7 @@ public class User {
     private String id;
     private ScoreStrategy strategy;
     private String themeStrat;
+    private Role role;
 
     @Override
     public int hashCode() {
@@ -39,8 +40,9 @@ public class User {
      * Default constructor for User.
      * @param id must be a unique identifier.
      */
-    public User(final String id) {
+    public User(final String id,Role role) {
         this.id = id;
+        this.role = role;
     }
 
     public ScoreStrategy getStrategy() {
@@ -65,5 +67,13 @@ public class User {
 
     public void setId(final String id) {
         this.id = id;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role ;
     }
 }

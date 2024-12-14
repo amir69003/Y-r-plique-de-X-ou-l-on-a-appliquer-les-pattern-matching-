@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
 
+import fr.univ_lyon1.info.m1.microblog.model.Role;
 import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategyFromString;
 import fr.univ_lyon1.info.m1.microblog.model.User;
@@ -19,9 +20,9 @@ public class UserDao implements Dao<String, User> {
 
     @Override
     public void update(final String id, final User user) {
-        String sql = "UPDATE Users SET id = ?, strategy = ?, theme = ? WHERE id = ?";
+        String sql = "UPDATE Users SET id = ?, strategy = ?, theme = ?, role = ? WHERE id = ?";
         String strategy = user.getStrategy().getClass().getSimpleName();
-        QuerySql.query(sql, user.getId(), strategy, user.getThemeStrategy(), id);
+        QuerySql.query(sql, user.getId(), strategy, user.getThemeStrategy(), user.getRole().name(), id);
     }
 
     /**
@@ -30,9 +31,10 @@ public class UserDao implements Dao<String, User> {
      */
     @Override
     public void add(final User user) {
-        String sql = "INSERT OR IGNORE INTO Users (id, strategy, theme) VALUES (?, ?, ?)";
+        String sql = "INSERT OR IGNORE INTO Users (id, strategy, theme, role) VALUES (?, ?, ?, ?)";
         String strategy = user.getStrategy().getClass().getSimpleName();
-        QuerySql.query(sql, user.getId(), strategy, user.getThemeStrategy());
+        
+        QuerySql.query(sql, user.getId(), strategy, user.getThemeStrategy(), user.getRole().name());
     }
 
     /** Get all the users in the database. */
@@ -49,8 +51,9 @@ public class UserDao implements Dao<String, User> {
                 String id = res.getString("id");
                 String strategyName = res.getString("strategy");
                 String theme = res.getString("theme");
+                Role role = Role.valueOf(res.getString("role"));
 
-                User user = new User(id);
+                User user = new User(id, role);
                 ScoreStrategy strategy = new ScoreStrategyFromString().createStrategy(strategyName);
                 user.setStrategy(strategy);
                 user.setThemeStrategy(theme);
@@ -75,8 +78,9 @@ public class UserDao implements Dao<String, User> {
             String userId = res.getString("id");
             String strategyName = res.getString("strategy");
             String theme = res.getString("theme");
+            Role role = Role.valueOf(res.getString("role"));
 
-            User user = new User(userId);
+            User user = new User(userId, role);
             ScoreStrategy strategy = new ScoreStrategyFromString().createStrategy(strategyName);
             user.setStrategy(strategy);
             user.setThemeStrategy(theme);

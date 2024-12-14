@@ -23,7 +23,7 @@ public class Y {
     //private final Map<Message, Map<User, MessageData>> messages = new HashMap<>();
 
     private final UserDao users = new UserDao();
-    private final MessageDao messages = new MessageDao();
+    private final MessageDao messages = new MessageDao(users);
     private final MessageDataDao messageDatas = new MessageDataDao(users, messages);
     
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
@@ -68,8 +68,8 @@ public class Y {
      * Create a user and add it to the user's registry.
      * @param id the id of the user
      */
-    public void createUser(final String id) {
-        User user = new User(id);
+    public void createUser(final String id, final Role role) {
+        User user = new User(id,role);
         user.setStrategy(RevelantPostStrategy.getInstance());
         user.setThemeStrategy("NormalTheme");
         users.add(user);
@@ -115,6 +115,15 @@ public class Y {
     public void delete(final Message message) {
         messages.delete(message);
         this.support.firePropertyChange("update", null, null);
+    }
+
+    public User getUser(final String id) {
+        return users.findOne(id);
+    }
+
+    public boolean canDelete(final User user, final Message message) {
+        return (user.getRole().equals(Role.ADMIN)) ||
+            (user.getId().equals(message.getOwner().getId()));
     }
 
     /**

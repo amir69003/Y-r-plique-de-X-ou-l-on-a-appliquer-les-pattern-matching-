@@ -15,21 +15,24 @@ public class InitDB {
         String sql = "CREATE TABLE IF NOT EXISTS Users (" 
             + "id TEXT PRIMARY KEY,"
             + "strategy TEXT,"
-            + "theme TEXT)";
+            + "theme TEXT,"
+            + "role TEXT)";
         QuerySql.query(sql);
     }
 
     private void createMessageTable() {
         String sql = "CREATE TABLE IF NOT EXISTS Message ("
             + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+            + "owner_id TEXT,"
             + "content TEXT," 
-            + "date TEXT)";
+            + "date TEXT,"
+            + "FOREIGN KEY (owner_id) REFERENCES Users(id))";
         QuerySql.query(sql);
     }
 
     private void createMessageDataTable() {
         String sql = "CREATE TABLE IF NOT EXISTS MessageData (" 
-            + "user_id TEXT,"  
+            + "user_id TEXT," 
             + "message_id TEXT," 
             + "bookmarked TEXT," 
             + "score TEXT," 
