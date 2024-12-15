@@ -44,6 +44,18 @@ public class Y {
         user.setStrategy(strategy);
         users.update(user.getId(), user);
 
+        Map<Message, MessageData> msgData = new HashMap<>();
+        messages.findAll().forEach(msg -> {
+            MessageData messageData = messageDatas.findOne(new Pair<>(user, msg));
+            msgData.put(msg, messageData);
+        });
+
+        new BookmarkScoring().computeScores(msgData, strategy);
+
+        for (MessageData data : msgData.values()) {
+            messageDatas.update(data.getId(), data);
+        }
+        
         this.support.firePropertyChange("update", null, null);
     }
 
@@ -69,10 +81,15 @@ public class Y {
      * @param id the id of the user
      */
     public void createUser(final String id, final Role role) {
-        User user = new User(id,role);
+        User user = new User(id, role);
         user.setStrategy(RevelantPostStrategy.getInstance());
         user.setThemeStrategy("NormalTheme");
         users.add(user);
+
+        messages.findAll().forEach(msg -> {
+            messageDatas.add(new MessageData(user, msg));
+        });
+
         this.support.firePropertyChange("update", null, null);
     }
 
@@ -91,8 +108,20 @@ public class Y {
         Pair<User, Message> id = new Pair<>(u, m);
         MessageData messageData = messageDatas.findOne(id);
         messageData.setBookmarked(bookmarked);
-        messageDatas.update(id, messageData);
         
+        messageDatas.update(id, messageData);
+
+        Map<Message, MessageData> msgData = new HashMap<>();
+        messages.findAll().forEach(msg -> {
+            msgData.put(msg, messageDatas.findOne(new Pair<>(u, msg)));
+        });
+
+        new BookmarkScoring().computeScores(msgData, u.getStrategy());
+
+        for (MessageData data : msgData.values()) {
+            messageDatas.update(data.getId(), data);
+        }
+
         this.support.firePropertyChange("update", null, null);
     }
 
@@ -101,8 +130,16 @@ public class Y {
         messages.add(message);
 
         getUsers().forEach(user -> {
-            MessageData messageData = new MessageData(user, message);
+            MessageData messageData = new MessageData(user, message);            
             messageDatas.add(messageData);
+
+            Map<Message, MessageData> msgData = new HashMap<>();
+            msgData.put(message, messageData);
+
+            new BookmarkScoring().computeScores(msgData, user.getStrategy());
+
+            messageDatas.update(messageData.getId(), messageData);
+            
         });
 
         this.support.firePropertyChange("update", null, null);
@@ -117,13 +154,20 @@ public class Y {
         this.support.firePropertyChange("update", null, null);
     }
 
+    /** Returns the User with the id as parameter. */
     public User getUser(final String id) {
         return users.findOne(id);
     }
 
+    /**
+     * Checks whether a user can delete a message or not.
+     * @param user the user who wants to delete the message
+     * @param message the message to delete
+     * @return a boolean that allows or disallows the deletion of the message
+     */
     public boolean canDelete(final User user, final Message message) {
-        return (user.getRole().equals(Role.ADMIN)) ||
-            (user.getId().equals(message.getOwner().getId()));
+        return (user.getRole().equals(Role.ADMIN)) 
+            || (user.getId().equals(message.getOwner().getId()));
     }
 
     /**
@@ -139,8 +183,6 @@ public class Y {
         messages.findAll().forEach(msg -> {
             messageData.put(msg, messageDatas.findOne(new Pair<>(user, msg)));
         });
-
-        new BookmarkScoring().computeScores(messageData, user.getStrategy());
 
         LinkedHashMap<Message, MessageData> sortedMessageList = new LinkedHashMap<>();
         messageData.entrySet()

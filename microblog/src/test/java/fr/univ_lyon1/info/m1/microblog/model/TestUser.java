@@ -58,8 +58,8 @@ public final class TestUser {
         @Test
         public void testRoleUser() {
                 assertEquals(Role.ADMIN, u1.getRole());
-                assertEquals(Role.USER, u2.getId());
-                assertEquals(Role.ADMIN, u3.getId());
+                assertEquals(Role.USER, u2.getRole());
+                assertEquals(Role.ADMIN, u3.getRole());
         }
         
         /**

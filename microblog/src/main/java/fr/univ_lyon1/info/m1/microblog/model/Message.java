@@ -10,7 +10,7 @@ public class Message {
     private final String content;
     private final String datePublish;
     private int id;
-    private User owner;
+    private final User owner;
 
 
     public String getContent() {
@@ -30,17 +30,6 @@ public class Message {
 
     public User getOwner() {
         return this.owner;
-    }
-
-    /**
-     * Build a Message object from it's (String) content.
-     */
-    public Message(final String content) {
-        this.content = content;
-        //ici on initialise le format de la date puis avec newDate() on recupére la date récente
-        String pattern = "dd/MM/yyyy • HH:mm:ss:SSS";
-        SimpleDateFormat sdf = new SimpleDateFormat(pattern);
-        this.datePublish = sdf.format(new Date());
     }
     
     /**

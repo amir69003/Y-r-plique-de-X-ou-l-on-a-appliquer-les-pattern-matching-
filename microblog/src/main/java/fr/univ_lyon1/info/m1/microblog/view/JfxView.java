@@ -214,7 +214,7 @@ public class JfxView implements PropertyChangeListener {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        if(model.canDelete(u, m)){
+        if (model.canDelete(u, m)) {
             String deleteButtontext = "x";
             Button deleteButton = new Button(deleteButtontext);
             deleteButton.getStyleClass().add("deleteButton");
@@ -248,7 +248,7 @@ public class JfxView implements PropertyChangeListener {
         return msgBox;
     }
 
-    private Pane createInputWidget(User u) {
+    private Pane createInputWidget(final User u) {
         final Pane input = new HBox();  
         TextArea t = new TextArea();
         t.setMaxSize(200, 150);
@@ -275,7 +275,7 @@ public class JfxView implements PropertyChangeListener {
         return input;
     }
 
-    private void publish(final TextArea t, User u) {
+    private void publish(final TextArea t, final User u) {
         this.controller.addMessage(new Message(t.getText(), u));
     }
 

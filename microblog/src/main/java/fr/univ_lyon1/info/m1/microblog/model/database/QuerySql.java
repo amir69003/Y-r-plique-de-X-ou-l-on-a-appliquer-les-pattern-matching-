@@ -64,6 +64,10 @@ public final class QuerySql {
             Class.forName("org.sqlite.JDBC");
             connection = DriverManager.getConnection(URL);
 
+            Statement pragmaStmt = connection.createStatement();
+            pragmaStmt.executeUpdate("PRAGMA foreign_keys = ON;");
+            pragmaStmt.close();
+
             if (params.length == 0) {
                 Statement stmt = connection.createStatement();
                 stmt.executeUpdate(sql);

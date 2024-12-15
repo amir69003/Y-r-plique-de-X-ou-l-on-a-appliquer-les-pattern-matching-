@@ -27,14 +27,18 @@ public final class TestUserDao {
     private UserDao userDao;
 
     @BeforeAll
+    @SuppressWarnings("unused")
     static void setUpDB() {
         String sql = "CREATE TABLE IF NOT EXISTS Users (" 
-            + "id TEXT PRIMARY KEY ,"
-            + "strategy TEXT)";
+            + "id TEXT PRIMARY KEY,"
+            + "strategy TEXT,"
+            + "theme TEXT,"
+            + "role TEXT)";
         QuerySql.query(sql);
     }
 
     @BeforeEach
+    @SuppressWarnings("unused")
     void cleanTable() {
         userDao = new UserDao();
         String sql = "DELETE FROM Users WHERE id LIKE 'Test%'";
@@ -56,12 +60,14 @@ public final class TestUserDao {
             String id = res.getString("id");
             String strategy = res.getString("strategy");
             String theme = res.getString("theme");
+            Role role = Role.valueOf(res.getString("role"));
 
             result.getValue().close();
 
             assertEquals(id, "Test% toto");
             assertEquals(strategy, "ChronologicalPostStrategy");
             assertEquals(theme, "NormalTheme");
+            assertEquals(role, Role.ADMIN);
 
 
         } catch (SQLException e) {
@@ -78,7 +84,7 @@ public final class TestUserDao {
         temp.setThemeStrategy("white");
         userDao.add(temp);
 
-        User user = new User("Test% totoUpdate", Role.ADMIN);
+        User user = new User("Test% totoUpdate", Role.USER);
         user.setStrategy(new ScoreStrategyFromString().createStrategy("RevelantPostStrategy"));
         user.setThemeStrategy("dark");
 
@@ -99,7 +105,7 @@ public final class TestUserDao {
             assertEquals(id, "Test% totoUpdate");
             assertEquals(strategy, "RevelantPostStrategy");
             assertEquals(theme, "dark");
-            assertEquals(role, Role.ADMIN);
+            assertEquals(role, Role.USER);
 
 
         } catch (SQLException e) {
@@ -123,6 +129,7 @@ public final class TestUserDao {
             user.getStrategy()
         );
         assertEquals("dark", user.getThemeStrategy());
+        assertEquals(Role.ADMIN, user.getRole());
     }
 
     @Test 
@@ -177,6 +184,7 @@ public final class TestUserDao {
     }
 
     @AfterAll
+    @SuppressWarnings("unused")
     static void clean() {
         String sql = "DELETE FROM Users WHERE id LIKE 'Test%'";
         QuerySql.query(sql);

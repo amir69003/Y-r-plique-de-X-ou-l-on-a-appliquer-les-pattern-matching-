@@ -38,11 +38,6 @@ public class MessageData {
         this.owner = user;
     }
 
-    public boolean canDelete() {
-        return (owner.getRole() == Role.ADMIN)
-            || ((owner.getId().equals(id.getKey().getId())));
-    }
-
     /**
      * Returns the set of words associated with the message.
      *

@@ -20,6 +20,7 @@ import javafx.util.Pair;
 public class MessageDao implements Dao<Integer, Message> {
     private final UserDao userDao;
 
+    /** Constructor that instantiates other Dao for foreign key references. */
     public MessageDao(final UserDao usrDao) {
         this.userDao = usrDao;
     }

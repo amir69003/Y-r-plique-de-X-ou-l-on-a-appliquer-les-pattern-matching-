@@ -5,7 +5,7 @@ package fr.univ_lyon1.info.m1.microblog.model.database;
  */
 public class InitDB {
     /** Base builder. */
-    public InitDB() {
+    public InitDB() {        
         createUserTable();
         createMessageTable();
         createMessageDataTable();
@@ -26,7 +26,7 @@ public class InitDB {
             + "owner_id TEXT,"
             + "content TEXT," 
             + "date TEXT,"
-            + "FOREIGN KEY (owner_id) REFERENCES Users(id))";
+            + "FOREIGN KEY (owner_id) REFERENCES Users(id) ON DELETE CASCADE)";
         QuerySql.query(sql);
     }
 

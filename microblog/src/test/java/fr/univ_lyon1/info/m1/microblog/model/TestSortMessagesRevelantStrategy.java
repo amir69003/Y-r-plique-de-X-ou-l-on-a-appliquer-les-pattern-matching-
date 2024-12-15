@@ -22,7 +22,7 @@ public class TestSortMessagesRevelantStrategy {
          @Test
     void dummyTestMessageContent() {
         // Given
-        Message m = new Message("Some content");
+        Message m = new Message("Some content", new User("temp", Role.USER));
 
         // When
         String s = m.getContent();

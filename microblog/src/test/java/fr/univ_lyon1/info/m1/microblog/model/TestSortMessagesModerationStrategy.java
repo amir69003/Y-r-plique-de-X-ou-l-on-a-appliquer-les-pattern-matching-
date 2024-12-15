@@ -44,9 +44,15 @@ public class TestSortMessagesModerationStrategy {
                 add(msgs, m2);
                 Message m3 = new Message("What is this message ?", temp);
                 add(msgs, m3);
-                Message m4 = new Message("This is message with score 1", dateMinus2DaysAsDate, temp);
+                Message m4 = new Message("This is message with score 1", 
+                        dateMinus2DaysAsDate, 
+                        temp
+                );
                 add(msgs, m4);
-                Message m5 = new Message("This is message with score 0", dateMinus2WeeksAsDate, temp);
+                Message m5 = new Message("This is message with score 0", 
+                        dateMinus2WeeksAsDate, 
+                        temp
+                );
                 add(msgs, m5); 
 
 

@@ -40,7 +40,7 @@ public class User {
      * Default constructor for User.
      * @param id must be a unique identifier.
      */
-    public User(final String id,Role role) {
+    public User(final String id, final Role role) {
         this.id = id;
         this.role = role;
     }
@@ -73,7 +73,7 @@ public class User {
         return role;
     }
 
-    public void setRole(Role role) {
-        this.role = role ;
+    public void setRole(final Role role) {
+        this.role = role;
     }
 }

@@ -20,9 +20,10 @@ public final class TestMessage {
          */
         @BeforeEach
         public void setUp() {
-                m1 = new Message("");
-                m2 = new Message("Un message pas vide");
-                m3 = new Message("ABDCS");
+                User temp = new User("Test% toto", Role.USER);
+                m1 = new Message("", temp);
+                m2 = new Message("Un message pas vide", temp);
+                m3 = new Message("ABDCS", temp);
                 m3.setId(0);
         }
 

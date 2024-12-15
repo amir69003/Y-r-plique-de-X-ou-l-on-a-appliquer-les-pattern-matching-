@@ -1,6 +1,7 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -13,9 +14,6 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.is;
 import org.junit.jupiter.api.Test;
-
-
-import java.time.ZoneId;
 /**
  *  Test message list manipulations with BookMarked Word Strategy.
  */
@@ -48,7 +46,7 @@ public class TestSortMessagesBookmarkedWordStrategy {
                 .atStartOfDay(ZoneId.systemDefault())
                 .toInstant());
                 
-                User temp = new User("temp",Role.USER); 
+                User temp = new User("temp", Role.USER); 
 
                 Message m1 = new Message("spam, is fake !", temp);
                 add(msgs, m1);
@@ -56,9 +54,15 @@ public class TestSortMessagesBookmarkedWordStrategy {
                 add(msgs, m2);
                 Message m3 = new Message("What is this message ?", dateMinus3DaysAsDate, temp);
                 add(msgs, m3);
-                Message m4 = new Message("This is message with score 1", dateMinus2DaysAsDate, temp);
+                Message m4 = new Message("This is message with score 1", 
+                        dateMinus2DaysAsDate, 
+                        temp
+                );
                 add(msgs, m4);
-                Message m5 = new Message("This is message with score 0", dateMinus2WeeksAsDate, temp);
+                Message m5 = new Message("This is message with score 0", 
+                        dateMinus2WeeksAsDate, 
+                        temp
+                );
                 add(msgs, m5); 
 
 

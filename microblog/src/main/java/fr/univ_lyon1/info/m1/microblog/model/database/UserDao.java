@@ -22,7 +22,13 @@ public class UserDao implements Dao<String, User> {
     public void update(final String id, final User user) {
         String sql = "UPDATE Users SET id = ?, strategy = ?, theme = ?, role = ? WHERE id = ?";
         String strategy = user.getStrategy().getClass().getSimpleName();
-        QuerySql.query(sql, user.getId(), strategy, user.getThemeStrategy(), user.getRole().name(), id);
+        QuerySql.query(sql, 
+            user.getId(), 
+            strategy, 
+            user.getThemeStrategy(), 
+            user.getRole().name(), 
+            id
+        );
     }
 
     /**
