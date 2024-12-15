@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import fr.univ_lyon1.info.m1.microblog.model.Role;
-import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
-import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategyFromString;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategyFromString;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import javafx.util.Pair;
 

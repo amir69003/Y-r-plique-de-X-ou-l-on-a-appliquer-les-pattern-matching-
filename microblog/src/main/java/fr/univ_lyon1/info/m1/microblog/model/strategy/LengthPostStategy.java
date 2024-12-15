@@ -1,4 +1,7 @@
-package fr.univ_lyon1.info.m1.microblog.model;
+package fr.univ_lyon1.info.m1.microblog.model.strategy;
+
+import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -7,55 +10,28 @@ import java.time.ZoneId;
 import java.util.Date;
 import java.util.Set;
 
-
 /**
- * Strategy to calculate the score for a message based on the presence of
- * bookmarked words in the message data and the date of the message.
+ * Implements a scoring strategy for messages based on their length.
  */
-public final class RevelantRecentPostStrategy implements ScoreStrategy {
-    private static RevelantRecentPostStrategy instance;
+public final class LengthPostStategy implements ScoreStrategy {
+    private static LengthPostStategy instance;
 
-    private RevelantRecentPostStrategy() { }
+    private LengthPostStategy() { }
 
     /** Function that returns only one instance of the class. */
-    public static RevelantRecentPostStrategy getInstance() {
+    public static LengthPostStategy getInstance() {
         if (instance == null) {
-            instance = new RevelantRecentPostStrategy();
+            instance = new LengthPostStategy();
         }
         return instance;
     }
-
-    /**
-     * Calculates the score for a given message based on the presence of
-     * bookmarked words in the message data.
-     *
-     * @param m the message to be scored
-     * @return the calculated score, which is the count of bookmarked words found
-     *         in the message data
-     */
     @Override
     public int calculateScore(final Message m,
                               final Set<String> bookmarkedWords,
                               final MessageData messageData) {
-        ScoreStrategy recent = new ScoreStrategyFromString().createStrategy(
-                "RecentPostStrategy"
-                        );
-        ScoreStrategy bookmark = new ScoreStrategyFromString().createStrategy(
-                "BookmarkedWordStrategy"
-                        );
-        int score = recent.calculateScore(m, bookmarkedWords, messageData)
-                +   bookmark.calculateScore(m, bookmarkedWords, messageData);
-        return score;
+        return m.getContent().length();
     }
 
-    /**
-     * Compare two messages based on their score.
-     *
-     * @param leftData the left message Data
-     * @param leftMessage the left message
-     * @param rightData the right message data
-     * @param rightMessage the right message
-     * */
     @Override
     public int compare(final Message leftMessage,
                        final MessageData leftData,
@@ -104,8 +80,5 @@ public final class RevelantRecentPostStrategy implements ScoreStrategy {
         }
         throw new AssertionError("Case not covered in comparision");
     }
-    @Override
-    public String toString() {
-        return "Messages pertinents récents";
-    }
+
 }

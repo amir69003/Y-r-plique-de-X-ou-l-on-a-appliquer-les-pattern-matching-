@@ -8,7 +8,7 @@ import java.util.Map.Entry;
 import fr.univ_lyon1.info.m1.microblog.controller.Controller;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
-import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 import javafx.geometry.Pos;

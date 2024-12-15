@@ -17,11 +17,11 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import fr.univ_lyon1.info.m1.microblog.model.BookmarkScoring;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.BookmarkScoring;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.Role;
-import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategyFromString;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategyFromString;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import javafx.util.Pair;
 

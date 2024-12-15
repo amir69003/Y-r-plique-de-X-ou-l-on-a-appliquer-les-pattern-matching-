@@ -1,4 +1,7 @@
-package fr.univ_lyon1.info.m1.microblog.model;
+package fr.univ_lyon1.info.m1.microblog.model.strategy;
+
+import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 
 import java.util.Set;
 
@@ -7,7 +10,7 @@ import java.util.Set;
  * This strategy calculates a score for a given message by counting
  * the occurrences of words that are bookmarked by the user.
  */
-public final class BookmarkedWordStrategy  implements  ScoreStrategy {
+public final class BookmarkedWordStrategy  implements ScoreStrategy {
     private static BookmarkedWordStrategy instance;
 
     private BookmarkedWordStrategy() { }

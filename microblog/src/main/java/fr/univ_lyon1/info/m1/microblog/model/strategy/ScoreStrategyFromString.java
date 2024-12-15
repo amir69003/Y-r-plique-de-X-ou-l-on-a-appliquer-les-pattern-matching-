@@ -1,4 +1,4 @@
-package fr.univ_lyon1.info.m1.microblog.model;
+package fr.univ_lyon1.info.m1.microblog.model.strategy;
 
 import java.lang.reflect.InvocationTargetException;
 
@@ -6,7 +6,7 @@ import java.lang.reflect.InvocationTargetException;
  * Class that defines a method to create an instance of a ScoreStrategy.
  */
 public class ScoreStrategyFromString {
-    private static final String PACKAGE = "fr.univ_lyon1.info.m1.microblog.model.";
+    private static final String PACKAGE = "fr.univ_lyon1.info.m1.microblog.model.strategy.";
 
     /**
      * Create and return an instance of the strategy specified by name.

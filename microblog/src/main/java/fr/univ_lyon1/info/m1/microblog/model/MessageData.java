@@ -3,6 +3,8 @@ package fr.univ_lyon1.info.m1.microblog.model;
 import java.util.HashSet;
 import java.util.Set;
 
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ChronologicalPostStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategy;
 import javafx.util.Pair;
 
 /**

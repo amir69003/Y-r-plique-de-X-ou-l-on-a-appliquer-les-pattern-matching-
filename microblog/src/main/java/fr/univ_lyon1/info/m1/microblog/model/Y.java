@@ -14,6 +14,10 @@ import java.util.Map.Entry;
 import fr.univ_lyon1.info.m1.microblog.model.database.MessageDao;
 import fr.univ_lyon1.info.m1.microblog.model.database.MessageDataDao;
 import fr.univ_lyon1.info.m1.microblog.model.database.UserDao;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.BookmarkScoring;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.RevelantPostStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategyFromString;
 import javafx.util.Pair;
 
 /**

@@ -8,6 +8,9 @@ import java.util.stream.Collectors;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategyFromString;
 import org.junit.jupiter.api.AfterAll;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import org.junit.jupiter.api.Test;

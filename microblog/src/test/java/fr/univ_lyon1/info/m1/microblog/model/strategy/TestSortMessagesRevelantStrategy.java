@@ -1,4 +1,4 @@
-package fr.univ_lyon1.info.m1.microblog.model;
+package fr.univ_lyon1.info.m1.microblog.model.strategy;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -13,6 +13,11 @@ import java.util.Map.Entry;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.is;
+
+import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.MessageData;
+import fr.univ_lyon1.info.m1.microblog.model.Role;
+import fr.univ_lyon1.info.m1.microblog.model.User;
 import org.junit.jupiter.api.Test;
 
 /**

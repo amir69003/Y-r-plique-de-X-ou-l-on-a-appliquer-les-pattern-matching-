@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.Role;
-import fr.univ_lyon1.info.m1.microblog.model.ScoreStrategyFromString;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategyFromString;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 import fr.univ_lyon1.info.m1.microblog.model.database.QuerySql;

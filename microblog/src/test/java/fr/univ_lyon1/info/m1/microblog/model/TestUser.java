@@ -1,6 +1,9 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
 import static org.junit.Assert.assertEquals;
+
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.ScoreStrategyFromString;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
